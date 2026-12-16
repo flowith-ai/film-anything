@@ -92,18 +92,21 @@ export async function chrome() {
     profile = mkdtempSync(join(tmpdir(), "film-chrome-")),
     mac = process.platform === "darwin",
     // On Linux with an NVIDIA card, Chrome's own choice falls back to the processor. EGL gets the card.
-    nvidia = process.platform === "linux" && existsSync("/dev/nvidia0");
+    nvidia = process.platform === "linux" && existsSync("/dev/nvidia0"),
+    bare = !!process.env.FILM_SOFTWARE; // draw as a computer with no graphics card would
   const p = spawn(
     bin,
     [
       ...(/headless.shell/.test(bin) ? [] : ["--headless=new"]),
       "--remote-debugging-port=0",
       `--user-data-dir=${profile}`,
-      ...(mac
-        ? ["--use-angle=metal"]
-        : nvidia
-          ? ["--use-gl=angle", "--use-angle=gl-egl"]
-          : ["--use-angle=default", "--enable-unsafe-swiftshader"]),
+      ...(bare
+        ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+        : mac
+          ? ["--use-angle=metal"]
+          : nvidia
+            ? ["--use-gl=angle", "--use-angle=gl-egl"]
+            : ["--use-angle=default", "--enable-unsafe-swiftshader"]),
       "--enable-gpu",
       "--ignore-gpu-blocklist",
       "--enable-unsafe-webgpu",
@@ -128,6 +131,9 @@ export async function chrome() {
   const kill = () => {
     try {
       p.kill("SIGKILL");
+      // its drawing process can outlive it by seconds and would keep us waiting on these
+      for (const s of p.stdio) s?.destroy();
+      p.unref();
     } catch {}
     try {
       rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
