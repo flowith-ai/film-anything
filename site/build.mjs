@@ -36,11 +36,7 @@ const row = (e) => `
     <div class="say">
       <h2>${two(e.title)}</h2>
       <blockquote>${two(e.said)}</blockquote>
-      <p class="facts">${[
-        time(e.film.seconds),
-        e.run.agent,
-        e.run.minutes && `${e.run.minutes} min`,
-      ]
+      <p class="facts">${[time(e.film.seconds), e.run.agent, e.run.minutes && `${e.run.minutes} min`]
         .filter(Boolean)
         .map((x) => `<span>${esc(x)}</span>`)
         .join("")}</p>
