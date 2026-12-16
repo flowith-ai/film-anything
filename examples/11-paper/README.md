@@ -8,7 +8,7 @@
 
 Every letter on screen is cut from the scan of the report. Written on a Mac mini, then shot at full quality on Flowith's graphics card in 4 minutes 19 seconds.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/11-paper/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/11-paper.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/11-paper/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/11-paper/film#films film

@@ -8,7 +8,7 @@
 
 The same compass setting draws the hall in the plan and the dome in the section. The building is folded up out of the printed page.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/03-plan/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/03-plan.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/03-plan/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/03-plan/film#films film

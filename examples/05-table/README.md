@@ -8,7 +8,7 @@
 
 On its own it fetched NASA's Kepler measurements for one star in the table, so the dips in the film are real ones.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/05-table/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/05-table.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/05-table/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/05-table/film#films film

@@ -8,7 +8,7 @@
 
 The two bright stars are Saturn and Jupiter, where they stood over Kyoto at that minute. The town and the child were painted by Nano Banana 3 on Flowith ($0.10); everything that moves is code.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/08-date/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/08-date.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/08-date/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/08-date/film#films film

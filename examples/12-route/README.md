@@ -8,7 +8,7 @@
 
 Written and drafted on a Mac mini, then shot at full quality on Flowith's graphics card: 4 minutes. The Mac mini was still at it after 28.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/12-route/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/12-route.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/12-route/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/12-route/film#films film

@@ -6,7 +6,7 @@
 **The sentence:** “Film this.”  
 **Made by:** Codex, GPT-6.3 Astra · Flowith · 35 minutes · $0.51
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/04-telegrams/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/04-telegrams.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/04-telegrams/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/04-telegrams/film#films film

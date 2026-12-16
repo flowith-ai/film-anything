@@ -8,7 +8,7 @@
 
 The whole recording, five minutes, untouched. Each note opens a ring on the water, and the second koi arrives when the music comes back around.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/06-song/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/06-song.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/06-song/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/06-song/film#films film

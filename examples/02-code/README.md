@@ -8,7 +8,7 @@
 
 The flame is the code itself. It found NASA's photographs of Eagle and the real radio loop on its own.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/02-code/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/02-code.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/02-code/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/02-code/film#films film

@@ -8,7 +8,7 @@
 
 The first flight lasted 12 seconds, so the film does too. Filmed in Blender on the graphics card that Flowith connected.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/07-model/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/07-model.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/07-model/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/07-model/film#films film

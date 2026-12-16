@@ -8,7 +8,7 @@
 
 Every line of the knight, the horse and the letters is traced from the photograph. Nothing is redrawn.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/01-drawing/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/01-drawing.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/01-drawing/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/01-drawing/film#films film

@@ -24,7 +24,7 @@
 | <img src="examples/12-route/thing.jpg" width="200" alt=""><br>**1916 年，一条小船的 16 天**<br>“把它拍成片。” | <a href="https://flowith-ai.github.io/film-anything/?lang=zh#12-route"><img src="https://github.com/flowith-ai/film-anything/raw/films/12-route/loop.webp" width="560" alt="只见过五次太阳"></a><br>**只见过五次太阳** · 1:09 · [怎么做的](examples/12-route) |
 <!-- films:end -->
 
-上面每部片子，都只用了左边那样东西和下面那句话。git 那部用了两句，页面里写明了是哪两句。Mac mini 上的三部，是分几次做完的。打开 [`examples/`](examples) 里的文件夹，能看到方案、花费和源码在哪。
+上面每部片子，都只用了左边那样东西和下面那句话。git 那部用了两句，页面里写明了是哪两句。Mac mini 上的三部，是分几次做完的。打开 [`examples/`](examples) 里的文件夹，能看到方案和花费；也可以[下载任意一部的完整工程](https://github.com/flowith-ai/film-anything/releases/tag/v0.1.0)：原画质成片、图片、数据、声音和代码。
 
 ## 拍你的
 

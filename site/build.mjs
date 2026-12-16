@@ -19,6 +19,9 @@ export const examples = () =>
 const time = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
 const two = (o) => `<span lang="en">${esc(o.en)}</span><span lang="zh">${esc(o.zh)}</span>`;
 
+// everything in one zip: the film at full size, pictures, data, sound and code
+export const pack = (e) => `https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/${e.dir}.zip`;
+
 const row = (e) => `
 <article class="row" id="${e.dir}">
   <figure class="from ${e.from.look || ""}">
@@ -42,7 +45,7 @@ const row = (e) => `
         .filter(Boolean)
         .map((x) => `<span>${esc(x)}</span>`)
         .join("")}</p>
-      <p class="links"><a href="https://github.com/flowith-ai/film-anything/tree/main/examples/${e.dir}"><span lang="en">How it was made</span><span lang="zh">怎么做的</span></a></p>
+      <p class="links"><a href="https://github.com/flowith-ai/film-anything/tree/main/examples/${e.dir}"><span lang="en">How it was made</span><span lang="zh">怎么做的</span></a><a href="${pack(e)}"><span lang="en">Download the project</span><span lang="zh">下载工程</span></a></p>
     </div>
   </div>
 </article>`;
@@ -77,6 +80,42 @@ export function build({ base = "" } = {}) {
     .replace("{{rows}}", list.map(row).join("\n"))
     .replaceAll("{{count}}", list.length);
   writeFileSync(join(OUT, "index.html"), html);
+  // the same twelve for other sites to read: what each one is, what to study in it, where the project is
+  const home = base || "https://flowith-ai.github.io/film-anything/",
+    study = JSON.parse(readFileSync(join(ROOT, "examples/study.json"), "utf8"));
+  writeFileSync(
+    join(OUT, "films.json"),
+    JSON.stringify(
+      {
+        name: "Film Anything",
+        author: "Flowith",
+        license: "https://github.com/flowith-ai/film-anything/blob/main/LICENSE-CONTENT.md",
+        credits: "https://github.com/flowith-ai/film-anything/blob/main/CREDITS.md",
+        films: list.map((e) => ({
+          id: `film-${e.dir}`,
+          title: e.title,
+          from: e.name,
+          prompt: e.said,
+          category: study[e.dir]?.category,
+          tools: study[e.dir]?.tools,
+          study: study[e.dir]?.study,
+          try: study[e.dir]?.try,
+          moment: study[e.dir] && { start: study[e.dir].moment[0], end: study[e.dir].moment[1] },
+          page: `${home}#${e.dir}`,
+          video: `${home}${e.dir}/${e.film.web}`,
+          cover: `${home}${e.dir}/${e.film.poster}`,
+          seconds: e.film.seconds,
+          width: e.film.width,
+          height: e.film.height,
+          source: `https://github.com/flowith-ai/film-anything/tree/main/examples/${e.dir}`,
+          code: `https://github.com/flowith-ai/film-anything/tree/films/${e.dir}/film`,
+          project: pack(e),
+        })),
+      },
+      null,
+      1,
+    ),
+  );
   writeFileSync(join(OUT, ".nojekyll"), "");
   return { out: OUT, films: list.length };
 }

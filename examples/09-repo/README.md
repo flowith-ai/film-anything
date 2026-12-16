@@ -8,7 +8,7 @@
 
 Two sentences: the first take had the story but looked flat, so one more asked for a real printout on a desk, with a lens and low light. The typo is real. We recomputed the changed names with git and they match.
 
-[The whole source](https://github.com/flowith-ai/film-anything/tree/films/09-repo/film) is on the branch `films`. To change it and shoot it again:
+**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/09-repo.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/09-repo/film), change it and shoot it again:
 
 ```bash
 npx degit flowith-ai/film-anything/09-repo/film#films film

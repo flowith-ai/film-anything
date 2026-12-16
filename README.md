@@ -24,7 +24,7 @@
 | <img src="examples/12-route/thing.jpg" width="200" alt=""><br>**Sixteen days in an open boat, 1916**<br>“Film this.” | <a href="https://flowith-ai.github.io/film-anything/#12-route"><img src="https://github.com/flowith-ai/film-anything/raw/films/12-route/loop.webp" width="560" alt="Five looks at the sun"></a><br>**Five looks at the sun** · 1:09 · [how it was made](examples/12-route) |
 <!-- films:end -->
 
-Every film above was made from the thing on its left and the sentence under it. The git film took a second sentence; its page says which. The three made on a Mac mini took more than one sitting. Open a folder in [`examples/`](examples) for the plan, what it cost and the way to the source.
+Every film above was made from the thing on its left and the sentence under it. The git film took a second sentence; its page says which. The three made on a Mac mini took more than one sitting. Open a folder in [`examples/`](examples) for the plan and what it cost, or [download the whole project](https://github.com/flowith-ai/film-anything/releases/tag/v0.1.0) of any film: full-size video, pictures, data, sound and code.
 
 ## Film yours
 
