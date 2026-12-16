@@ -1,0 +1,47 @@
+{
+  "order": 10,
+  "kind": {
+    "en": "a DNA sequence",
+    "zh": "一段基因"
+  },
+  "name": {
+    "en": "The gene for half of haemoglobin",
+    "zh": "血红蛋白的一半，写在这段基因里"
+  },
+  "title": {
+    "en": "A message in red",
+    "zh": "红色的信"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "HBB.fasta",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "The gene for half of haemoglobin",
+      "zh": "血红蛋白的一半，写在这段基因里"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 34.4,
+    "best": 24.6
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 117,
+    "usd": 2.68,
+    "note": {
+      "en": "The folds are measured: it fetched the crystal structure of hemoglobin and drew from the coordinates. The way the chain moves into them is an illustration.",
+      "zh": "折叠后的形状是实测的：它自己取来血红蛋白的晶体结构，照着坐标画。链条折进去的过程是示意。"
+    }
+  }
+}

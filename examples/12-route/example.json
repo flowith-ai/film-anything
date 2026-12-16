@@ -1,0 +1,45 @@
+{
+  "order": 12,
+  "kind": {
+    "en": "a route",
+    "zh": "一条路线"
+  },
+  "name": {
+    "en": "Sixteen days in an open boat, 1916",
+    "zh": "1916 年，一条小船的 16 天"
+  },
+  "title": {
+    "en": "Five looks at the sun",
+    "zh": "只见过五次太阳"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "james-caird-1916.gpx",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "Sixteen days in an open boat, 1916",
+      "zh": "1916 年，一条小船的 16 天"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 69,
+    "best": 46
+  },
+  "run": {
+    "where": "a Mac mini (M4)",
+    "agent": "Claude Code",
+    "note": {
+      "en": "Written and drafted on a Mac mini, then shot at full quality on Flowith's graphics card: 4 minutes. The Mac mini was still at it after 28.",
+      "zh": "在 Mac mini 上写好、看完草稿，最后交给 Flowith 的显卡拍成片，4 分钟拍完。同一部片，Mac mini 跑了 28 分钟还没拍完。"
+    }
+  }
+}

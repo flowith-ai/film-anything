@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+.film/
+*.part
+*.part.*
+/film/
+site/out/
+docs/wall/work/
+/films/

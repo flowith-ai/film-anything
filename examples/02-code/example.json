@@ -1,0 +1,47 @@
+{
+  "order": 2,
+  "kind": {
+    "en": "some code",
+    "zh": "一段代码"
+  },
+  "name": {
+    "en": "The code that lit the engine over the Moon",
+    "zh": "在月球上空点火的那段代码"
+  },
+  "title": {
+    "en": "Burn, baby, burn",
+    "zh": "烧起来，宝贝"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "The code that lit the engine over the Moon",
+      "zh": "在月球上空点火的那段代码"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 39,
+    "best": 33.6
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 125,
+    "usd": 3.35,
+    "note": {
+      "en": "The flame is the code itself. It found NASA's photographs of Eagle and the real radio loop on its own.",
+      "zh": "尾焰就是这份代码本身。飞船的照片和当年的无线电原声，是它自己去 NASA 找来的。"
+    }
+  }
+}

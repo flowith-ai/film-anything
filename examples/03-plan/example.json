@@ -1,0 +1,47 @@
+{
+  "order": 3,
+  "kind": {
+    "en": "a floor plan",
+    "zh": "一张平面图"
+  },
+  "name": {
+    "en": "A villa on one page of a book, 1570",
+    "zh": "1570 年一本书里的一页别墅"
+  },
+  "title": {
+    "en": "One circle",
+    "zh": "一个圆"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "palladio-rotonda-1570.jpg",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "A villa on one page of a book, 1570",
+      "zh": "1570 年一本书里的一页别墅"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 720,
+    "height": 1068,
+    "seconds": 32,
+    "best": 17.8
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 89,
+    "usd": 1.77,
+    "note": {
+      "en": "The same compass setting draws the hall in the plan and the dome in the section. The building is folded up out of the printed page.",
+      "zh": "平面图里的大厅和剖面图里的穹顶，用的是同一个圆规开度。整座房子是从印出来的那一页上立起来的。"
+    }
+  }
+}

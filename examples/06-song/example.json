@@ -1,0 +1,47 @@
+{
+  "order": 6,
+  "kind": {
+    "en": "a recording",
+    "zh": "一段录音"
+  },
+  "name": {
+    "en": "Five minutes of Bach on a piano",
+    "zh": "一首巴赫的钢琴曲"
+  },
+  "title": {
+    "en": "Aria",
+    "zh": "咏叹调"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "aria.ogg",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "Five minutes of Bach on a piano",
+      "zh": "一首巴赫的钢琴曲"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 299.5,
+    "best": 258
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 134,
+    "usd": 2.81,
+    "note": {
+      "en": "The whole recording, five minutes, untouched. Each note opens a ring on the water, and the second koi arrives when the music comes back around.",
+      "zh": "整首五分钟的录音，一秒没剪。每个音符在水面漾开一圈，旋律再来一遍的时候，第二条锦鲤游了进来。"
+    }
+  }
+}

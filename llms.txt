@@ -1,0 +1,11 @@
+# Film Anything
+
+> Open-source agent skill and command line that turns anything (link, repository, PDF, spreadsheet, picture, song, chat, route, 3D model, code, DNA, date, one sentence) into a finished film made with code. No camera, no footage, no video model needed. By Flowith. MIT.
+
+- [Skill](skills/film-anything/SKILL.md): the directing method an agent follows
+- [Shooting](skills/film-anything/references/shoot.md): film.json, pages, three.js with a real lens, Blender, other engines
+- [Story](skills/film-anything/references/story.md), [Look](skills/film-anything/references/look.md), [Sound](skills/film-anything/references/sound.md)
+- [Toolbox](skills/film-anything/references/toolbox.md): the best open tools for code films, with licences
+- [Examples](examples): films with their source, the sentence used, the code, time and cost
+- Install: `npx skills add flowith-ai/film-anything`
+- Run without installing: Claude Code or Codex on Flowith, https://flowith.io/canvas/claude-code/

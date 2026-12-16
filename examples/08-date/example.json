@@ -1,0 +1,47 @@
+{
+  "order": 8,
+  "kind": {
+    "en": "a date",
+    "zh": "一个日期"
+  },
+  "name": {
+    "en": "One evening in Kyoto",
+    "zh": "京都的一个晚上"
+  },
+  "title": {
+    "en": "The night she was born",
+    "zh": "她出生的那个晚上"
+  },
+  "said": {
+    "en": "Film this for a phone: 23 October 1998, 21:40, Kyoto. The night she was born.",
+    "zh": "给手机拍：1998 年 10 月 23 日 21:40，京都。她出生的那个晚上。"
+  },
+  "from": {
+    "file": "typed by hand",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "One evening in Kyoto",
+      "zh": "京都的一个晚上"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 720,
+    "height": 1280,
+    "seconds": 25.6,
+    "best": 21.8
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 71,
+    "usd": 1.62,
+    "note": {
+      "en": "The two bright stars are Saturn and Jupiter, where they stood over Kyoto at that minute. The town and the child were painted by Nano Banana 3 on Flowith ($0.10); everything that moves is code.",
+      "zh": "两颗亮星是土星和木星，位置按那一分钟京都的天空算出来。小城和婴儿由 Flowith 上的 Nano Banana 3 画（0.10 美元），会动的部分全是代码。"
+    }
+  }
+}

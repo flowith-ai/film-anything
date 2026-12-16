@@ -1,0 +1,47 @@
+{
+  "order": 5,
+  "kind": {
+    "en": "a spreadsheet",
+    "zh": "一张表格"
+  },
+  "name": {
+    "en": "Every planet found outside our solar system",
+    "zh": "太阳系外发现的每一颗行星"
+  },
+  "title": {
+    "en": "A passing shadow",
+    "zh": "掠过的影子"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "exoplanets.csv",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "Every planet found outside our solar system",
+      "zh": "太阳系外发现的每一颗行星"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 34,
+    "best": 25.5
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 66,
+    "usd": 1.28,
+    "note": {
+      "en": "On its own it fetched NASA's Kepler measurements for one star in the table, so the dips in the film are real ones.",
+      "zh": "它自己去取了 NASA 开普勒望远镜对表里一颗恒星的实测数据，片中的亮度凹陷是真的。"
+    }
+  }
+}

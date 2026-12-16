@@ -1,0 +1,45 @@
+{
+  "order": 11,
+  "kind": {
+    "en": "a paper",
+    "zh": "一篇论文"
+  },
+  "name": {
+    "en": "A NASA report by Katherine Johnson, 1960",
+    "zh": "Katherine Johnson 1960 年写的 NASA 报告"
+  },
+  "title": {
+    "en": "The wrong ocean",
+    "zh": "瞄错的那片海"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "nasa-tn-d-233.pdf",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "A NASA report by Katherine Johnson, 1960",
+      "zh": "Katherine Johnson 1960 年写的 NASA 报告"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 75.5,
+    "best": 37
+  },
+  "run": {
+    "where": "a Mac mini (M4)",
+    "agent": "Claude Code",
+    "note": {
+      "en": "Every letter on screen is cut from the scan of the report. Written on a Mac mini, then shot at full quality on Flowith's graphics card in 4 minutes 19 seconds.",
+      "zh": "画面上的每个字都是从报告扫描页上裁下来的。在 Mac mini 上写好，用 Flowith 的显卡拍成片，4 分 19 秒。"
+    }
+  }
+}

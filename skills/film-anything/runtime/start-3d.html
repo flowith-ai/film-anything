@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>film</title>
+<script src="film.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<style> body { margin: 0; background: #d9d6cf; overflow: hidden } canvas { display: block } </style>
+<script type="module">
+  import * as THREE from "three";
+  import { lens, studio } from "./lens.js";
+
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(devicePixelRatio); renderer.setSize(film.width, film.height); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; document.body.append(renderer.domElement);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, film.width / film.height, 0.1, 100);
+  scene.background = new THREE.Color("#d9d6cf"); scene.environment = studio(renderer, [{ at: [0, 8, 2], size: [9, 5], power: 5 }, { at: [-8, 3, 3], size: [3, 7], power: 3 }, { at: [8, 2, -4], size: [2, 7], power: 8 }], { room: 0x55534e });
+
+  const lamp = (color, power, at, size = 5) => { const l = new THREE.DirectionalLight(color, power); l.position.set(...at); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0005; l.shadow.normalBias = 0.02; Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 0.5, far: 30 }); scene.add(l, l.target); return l; };
+  const key = lamp("#ffeed6", 2.2, [-4, 7, 4]), sky = lamp("#eef3ff", 2.4, [0, 10, 0]); scene.environmentIntensity = 0.45; // the sky lamp visits the whole dome, so the environment only has to do reflections
+  scene.add(new THREE.HemisphereLight("#000000", "#d9d6cf", 0.9)); // light bouncing back up off the floor
+  const sweep = new THREE.Shape(); sweep.moveTo(0, 0); sweep.lineTo(14, 0); sweep.quadraticCurveTo(20, 0, 20, 6); sweep.lineTo(20, 20); // a paper sweep: the floor curves up into the wall, no horizon
+  const floor = new THREE.Mesh(new THREE.LatheGeometry(sweep.getPoints(40), 96), new THREE.MeshStandardMaterial({ color: "#d9d6cf", roughness: 0.95, side: THREE.DoubleSide })); floor.receiveShadow = true; scene.add(floor);
+  const thing = new THREE.Mesh(new THREE.TorusKnotGeometry(0.6, 0.22, 400, 60), new THREE.MeshPhysicalMaterial({ color: "#b3261e", roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 })); thing.position.y = 1.15; thing.castShadow = thing.receiveShadow = true; scene.add(thing);
+
+  const cam = lens(renderer, scene, camera, { samples: 48, aperture: 0.035, focus: () => thing.position, shutter: 0.5, soft: [[key, 1.1]], dome: sky, look: "neutral" });
+  film.seek = (t) => cam.shoot(t, (t) => {
+    thing.rotation.y = t * 0.5; const a = film.at(t, 0, film.seconds, "soft"), r = film.lerp(7.5, 5, a), q = film.lerp(-0.5, 0.4, a);
+    camera.position.set(Math.sin(q) * r, film.lerp(1.2, 2, a), Math.cos(q) * r); camera.lookAt(0, 1.05, 0);
+  });
+  dispatchEvent(new Event("film:start"));
+</script>

@@ -1,0 +1,47 @@
+{
+  "order": 9,
+  "kind": {
+    "en": "a GitHub link",
+    "zh": "一个 GitHub 链接"
+  },
+  "name": {
+    "en": "The first commit of git",
+    "zh": "git 的第一次提交"
+  },
+  "title": {
+    "en": "The typo that holds up git",
+    "zh": "撑住整个 git 的一个错字"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "github.com/git/git/tree/e83c516",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "The first commit of git",
+      "zh": "git 的第一次提交"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 44.5,
+    "best": 31
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Claude Code, Opus 5.5",
+    "minutes": 64,
+    "usd": 0.95,
+    "note": {
+      "en": "Two sentences: the first take had the story but looked flat, so one more asked for a real printout on a desk, with a lens and low light. The typo is real. We recomputed the changed names with git and they match.",
+      "zh": "用了两句话：第一版故事对了，画面太平，于是补了一句，要一张桌上的真打印稿、真镜头、低光。错字是真的，改后的那串名字我们用 git 重新算过，一致。"
+    }
+  }
+}

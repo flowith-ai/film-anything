@@ -1,0 +1,47 @@
+{
+  "order": 7,
+  "kind": {
+    "en": "a 3D scan",
+    "zh": "一个 3D 扫描"
+  },
+  "name": {
+    "en": "The first aeroplane, scanned in a museum",
+    "zh": "博物馆里扫描的世界第一架飞机"
+  },
+  "title": {
+    "en": "Give us 12 seconds",
+    "zh": "给我们 12 秒"
+  },
+  "said": {
+    "en": "Film this as if it launched today.",
+    "zh": "把它拍成今天才发布的新品。"
+  },
+  "from": {
+    "file": "wright-flyer-1903.glb",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "The first aeroplane, scanned in a museum",
+      "zh": "博物馆里扫描的世界第一架飞机"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 12,
+    "best": 10.2
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 74,
+    "usd": 2.25,
+    "note": {
+      "en": "The first flight lasted 12 seconds, so the film does too. Filmed in Blender on the graphics card that Flowith connected.",
+      "zh": "第一次飞行只有 12 秒，所以片子也只有 12 秒。用 Blender 拍，显卡是 Flowith 接上的。"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>film</title>
+<script src="film.js"></script>
+<style>
+  body { margin: 0; background: #f2eee6; color: #16130f; font-family: "Helvetica Neue", "Noto Sans", sans-serif; overflow: hidden }
+  h1 { position: absolute; left: 8%; right: 8%; top: 38%; margin: 0; font-weight: 500; font-size: 120px; line-height: 1.05; letter-spacing: -.03em }
+</style>
+<h1>Film something.</h1>
+<script>
+  // One function draws the whole film at any moment. Same t, same picture: that is what lets many windows film it at once.
+  const letters = film.split(film.$("h1"));
+  film.seek = (t) => {
+    letters.forEach((l, i) => {
+      const p = film.at(t, 0.3 + i * 0.035, 1.2 + i * 0.035, "outQuint");
+      l.style.opacity = p; l.style.transform = `translateY(${(1 - p) * 60}px)`;
+    });
+  };
+</script>

@@ -1,0 +1,43 @@
+{
+  "order": 4,
+  "kind": {
+    "en": "old messages",
+    "zh": "一串旧电报"
+  },
+  "name": {
+    "en": "Eleven wireless messages, 14–15 April 1912",
+    "zh": "11 条无线电报，1912 年 4 月 14 到 15 日"
+  },
+  "title": {
+    "en": "Wireless",
+    "zh": "最后的电波"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "titanic-wireless.txt",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "Eleven wireless messages, 14–15 April 1912",
+      "zh": "11 条无线电报，1912 年 4 月 14 到 15 日"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 57,
+    "best": 30
+  },
+  "run": {
+    "where": "Flowith",
+    "agent": "Codex, GPT-6.3 Astra",
+    "minutes": 35,
+    "usd": 0.51
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "order": 1,
+  "kind": {
+    "en": "a drawing",
+    "zh": "一张画"
+  },
+  "name": {
+    "en": "A boy's homework on birch bark, about 1250",
+    "zh": "一个男孩写在桦树皮上的作业，约 1250 年"
+  },
+  "title": {
+    "en": "As far as K",
+    "zh": "写到 K 就跑了"
+  },
+  "said": {
+    "en": "Film this.",
+    "zh": "把它拍成片。"
+  },
+  "from": {
+    "file": "onfim-birch-bark-200.jpg",
+    "image": "thing.jpg",
+    "thumb": "thing.jpg",
+    "alt": {
+      "en": "A boy's homework on birch bark, about 1250",
+      "zh": "一个男孩写在桦树皮上的作业，约 1250 年"
+    }
+  },
+  "film": {
+    "web": "web.mp4",
+    "poster": "poster.jpg",
+    "loop": "loop.webp",
+    "width": 1280,
+    "height": 720,
+    "seconds": 43.8,
+    "best": 19.3
+  },
+  "run": {
+    "where": "a Mac mini (M4)",
+    "agent": "Claude Code",
+    "note": {
+      "en": "Every line of the knight, the horse and the letters is traced from the photograph. Nothing is redrawn.",
+      "zh": "骑士、马和字母的每一笔都是照着照片描下来的，没有重画。"
+    }
+  }
+}

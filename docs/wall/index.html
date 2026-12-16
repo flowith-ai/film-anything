@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The wall</title>
+<script src="film.js"></script>
+<style>
+  body { margin: 0; background: #fff; overflow: hidden }
+  #wall { position: absolute; inset: 0; display: grid; gap: 10px; padding: 10px; box-sizing: border-box }
+  .cell { position: relative; overflow: hidden; background: #f1f0ec }
+  .cell > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+  .from { object-position: 50% 50% }
+  pre.from { margin: 0; font: 500 13px/1.5 Menlo, monospace; color: #222; white-space: pre-wrap; overflow: hidden; padding: 18px }
+</style>
+<div id="wall"></div>
+<script>
+  // Twelve things. One after another, each opens into its film: the film is uncovered from one side, like a page turned.
+  film.wait(fetch("list.json").then((r) => r.json()).then((list) => {
+    const wall = film.$("#wall"), cols = film.props.cols ?? 4, step = film.seconds * 0.0285; wall.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; wall.style.gridTemplateRows = `repeat(${Math.ceil(list.length / cols)}, 1fr)`;
+    const cells = list.map((e, i) => {
+      const c = document.createElement("div"); c.className = "cell"; const from = document.createElement(e.text ? "pre" : "img"); from.className = "from"; if (e.text) from.textContent = e.text; else from.src = e.image; from.dataset.filmOk = "";
+      const v = document.createElement("video"); v.src = e.clip; v.muted = true; v.preload = "auto"; const order = (i * 7) % list.length, at = 1.1 + order * step; v.dataset.start = at; c.append(from, v); wall.append(c); film.wait(new Promise((ok) => { v.onloadeddata = ok; v.onerror = ok; })); return { v, from, at, side: i % 2 };
+    });
+    film.seek = (t) => cells.forEach(({ v, from, at, side }) => { const p = film.at(t, at, at + 0.7, "inOutQuint"), out = film.at(t, film.seconds - 0.8, film.seconds - 0.1, "inOutQuint"), q = p * (1 - out); v.style.clipPath = side ? `inset(0 0 0 ${(1 - q) * 100}%)` : `inset(0 ${(1 - q) * 100}% 0 0)`; from.style.transform = `translateX(${(side ? -1 : 1) * q * 8}%)`; });
+  }));
+</script>

@@ -1,0 +1,15 @@
+{
+  "name": "film-anything",
+  "version": "0.1.0",
+  "description": "Turn anything into a film with code: open it, find the story, shoot it frame by frame, check it. An agent skill and a command line with no dependencies.",
+  "type": "module",
+  "bin": { "film-anything": "skills/film-anything/scripts/film.mjs", "film": "skills/film-anything/scripts/film.mjs" },
+  "files": ["skills", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/*.test.mjs", "format": "prettier --write \"skills/**/*.{mjs,js}\" \"tests/**/*.mjs\" \"site/**/*.{mjs,js,css}\"" },
+  "keywords": ["video", "film", "animation", "agent-skill", "claude-code", "codex", "threejs", "html-to-video", "motion-graphics", "data-visualization", "blender"],
+  "repository": { "type": "git", "url": "git+https://github.com/flowith-ai/film-anything.git" },
+  "homepage": "https://flowith-ai.github.io/film-anything/",
+  "author": "Flowith (https://flowith.io)",
+  "license": "MIT"
+}

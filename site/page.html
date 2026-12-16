@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Anything</title>
+<meta name="description" content="Give it a link, a spreadsheet, a drawing, a song, some code. It finds the story and films it with code. Open source.">
+<meta property="og:title" content="Film Anything">
+<meta property="og:description" content="Everything is a film. You just have to open it.">
+<meta property="og:image" content="{{base}}social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23e8391d'/><path d='M12 9l12 7-12 7z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Film Anything</a>
+  <nav>
+    <a href="#yours"><span lang="en">Film yours</span><span lang="zh">拍你的</span></a>
+    <a href="#how"><span lang="en">How</span><span lang="zh">怎么用</span></a>
+    <a href="https://github.com/flowith-ai/film-anything">GitHub</a>
+    <button id="lang" aria-label="Language">中文</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1><span lang="en">What do you have?</span><span lang="zh">你手上有什么？</span></h1>
+    <p class="chips">{{chips}}</p>
+    <p class="lead"><span lang="en">Each of these went in with a sentence, one with two. No camera, no footage, no editing software.</span><span lang="zh">下面每一样，都只说了一句话，有一样说了两句。没有相机，没有实拍素材，没有剪辑软件。</span></p>
+  </section>
+
+  <section class="rows">{{rows}}</section>
+
+  <section class="yours" id="yours">
+    <h2><span lang="en">Now yours.</span><span lang="zh">轮到你了。</span></h2>
+    <div class="slot" id="slot" tabindex="0">
+      <input type="file" id="file" hidden multiple>
+      <textarea id="what" rows="1" spellcheck="false" data-en="Drop a file, paste a link, or type a sentence" data-zh="拖一个文件进来，贴一个链接，或者写一句话"></textarea>
+      <button id="pick"><span lang="en">Choose a file</span><span lang="zh">选文件</span></button>
+    </div>
+    <div class="order" id="order" hidden>
+      <div class="first" id="first" hidden><iframe title="First shot"></iframe><p class="quiet"><span lang="en">The first shot, made just now in this tab. The pencil picked the place. Your agent makes the whole film.</span><span lang="zh">第一个镜头，刚刚在这个网页里现拍的，红铅笔自己选的位置。整部片子交给你的 Agent。</span></p></div>
+      <p id="seen"></p>
+      <div class="films" id="films"></div>
+      <pre id="prompt"></pre>
+      <p class="go"><button id="copy"><span lang="en">Copy for your agent</span><span lang="zh">复制给你的 Agent</span></button><a id="run" target="_blank" rel="noopener"><span lang="en">Copy and open Flowith</span><span lang="zh">复制并打开 Flowith</span></a></p>
+      <p class="quiet"><span lang="en">Your file stays on this computer. Nothing is uploaded.</span><span lang="zh">文件只留在你的电脑上，这个页面不上传任何东西。</span></p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div>
+      <h3><span lang="en">With your agent</span><span lang="zh">用你自己的 Agent</span></h3>
+      <pre>npx skills add flowith-ai/film-anything</pre>
+      <p><span lang="en">Works in Claude Code, Codex, Cursor and others. Then say: film this.</span><span lang="zh">Claude Code、Codex、Cursor 等都能用。装好后说一句：把它拍成片。</span></p>
+    </div>
+    <div>
+      <h3><span lang="en">On Flowith</span><span lang="zh">在 Flowith 上</span></h3>
+      <p><span lang="en">Claude Code and Codex run on a cloud Mac with Blender, a graphics card when a render needs one, and the image, video and music models beside them. Nothing to install. Close the tab and it keeps filming.</span><span lang="zh">Claude Code 和 Codex 跑在云端 Mac 上，自带 Blender，重渲染时接上显卡，图片、视频、音乐模型就在旁边。什么都不用装，关掉网页它也接着拍。</span></p>
+      <p class="go"><a href="https://flowith.io/canvas/claude-code/?utm_source=github&utm_medium=gallery&utm_campaign=film-anything&utm_content=how" target="_blank" rel="noopener"><span lang="en">Start on Flowith</span><span lang="zh">去 Flowith 开拍</span></a></p>
+    </div>
+  </section>
+</main>
+<footer><p>MIT · <a href="https://github.com/flowith-ai/film-anything">flowith-ai/film-anything</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
