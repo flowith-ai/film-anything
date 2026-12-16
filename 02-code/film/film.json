@@ -1,0 +1,21 @@
+{
+  "title": "BURN, BABY, BURN",
+  "logline": "The Apollo 11 Lunar Module counts down, but zero alone cannot start the engine. A line of code waits for the crew.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 39,
+  "page": "index.html",
+  "sound": "sound/mix.m4a",
+  "props": {
+    "title": [
+      "BURN,",
+      "BABY,",
+      "BURN"
+    ],
+    "request": "PLEASE ENABLE ENGINE",
+    "subhead": "MASTER IGNITION ROUTINE"
+  }
+}

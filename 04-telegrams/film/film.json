@@ -1,0 +1,13 @@
+{
+  "title": "Titanic · Wireless",
+  "logline": "A wish for success, a call for help and the last person listening.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 57,
+  "page": "index.html",
+  "sound": "sound/mix.m4a",
+  "crf": 16
+}

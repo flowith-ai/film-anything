@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "kind": "model",
+  "title": "wright flyer 1903",
+  "origin": {
+    "file": "wright-flyer-1903.glb",
+    "bytes": 6147564,
+    "sha256": "67ef55d50b5c78c11eb7262470728c50d1ce5a6d345ba158ee404c1d5f9514f4"
+  },
+  "facts": [
+    {
+      "what": "triangles",
+      "value": 149980,
+      "where": "wright-flyer-1903.glb"
+    },
+    {
+      "what": "parts",
+      "value": 1,
+      "where": "wright-flyer-1903.glb"
+    },
+    {
+      "what": "materials",
+      "value": 1,
+      "where": "wright-flyer-1903.glb"
+    },
+    {
+      "what": "moving clips",
+      "value": 0,
+      "where": "wright-flyer-1903.glb"
+    },
+    {
+      "what": "size of the parts before placing, file units",
+      "value": "12.289 \u00d7 2.765 \u00d7 6.436",
+      "where": "wright-flyer-1903.glb"
+    },
+    {
+      "what": "Product name and first flight",
+      "value": "12 seconds, 120 feet, against a 27-mph headwind",
+      "where": "https://www.nps.gov/articles/firstflight.htm"
+    },
+    {
+      "what": "Wing covering",
+      "value": "cotton muslin",
+      "where": "https://en.wikipedia.org/wiki/Wright_Flyer"
+    }
+  ],
+  "media": [],
+  "palette": [],
+  "structure": {
+    "file": "source/wright-flyer-1903.glb",
+    "parts": [
+      "std.glb"
+    ]
+  },
+  "text": "",
+  "warnings": [],
+  "films": [
+    "product film",
+    "exploded view",
+    "cutaway"
+  ]
+}

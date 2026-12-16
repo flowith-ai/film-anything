@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "kind": "table",
+  "title": "exoplanets",
+  "origin": {
+    "file": "exoplanets.csv",
+    "bytes": 1025603,
+    "sha256": "9490c2cd40bedf67e1f2ca24d87c58ae655fbd09f31fcc4f961d2cfd0f947d9b"
+  },
+  "facts": [
+    {
+      "what": "rows",
+      "value": 6477,
+      "where": "exoplanets.csv"
+    },
+    {
+      "what": "rows where discoverymethod is Transit",
+      "value": 4800,
+      "where": "74% of 6477"
+    },
+    {
+      "what": "rows where discoverymethod is Radial Velocity",
+      "value": 1206,
+      "where": "19% of 6477"
+    },
+    {
+      "what": "rows where discoverymethod is Microlensing",
+      "value": 296,
+      "where": "5% of 6477"
+    },
+    {
+      "what": "rows where discoverymethod is Imaging",
+      "value": 99,
+      "where": "2% of 6477"
+    },
+    {
+      "what": "rows in the first disc_year",
+      "value": 2,
+      "where": "1992"
+    },
+    {
+      "what": "most rows in one disc_year",
+      "value": 1503,
+      "where": "2016"
+    },
+    {
+      "what": "rows in the last disc_year",
+      "value": 388,
+      "where": "2026"
+    },
+    {
+      "what": "highest pl_orbper",
+      "value": 402000000,
+      "where": "exoplanets.csv, row 4404",
+      "who": "COCONUTS-2 b, 2021"
+    },
+    {
+      "what": "lowest pl_orbper",
+      "value": 0.090706293,
+      "where": "exoplanets.csv, row 582",
+      "who": "PSR J1719-1438 b, 2011"
+    },
+    {
+      "what": "middle pl_orbper",
+      "value": 10.65276707,
+      "where": "median"
+    },
+    {
+      "what": "pl_orbper: the top against the middle",
+      "value": "37,736,674\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "COCONUTS-2 b, 2021"
+    },
+    {
+      "what": "highest pl_rade",
+      "value": 87.20586985,
+      "where": "exoplanets.csv, row 5886",
+      "who": "V2376 Ori b, 2025"
+    },
+    {
+      "what": "lowest pl_rade",
+      "value": 0.3098,
+      "where": "exoplanets.csv, row 840",
+      "who": "Kepler-37 b, 2013"
+    },
+    {
+      "what": "middle pl_rade",
+      "value": 2.87,
+      "where": "median"
+    },
+    {
+      "what": "pl_rade: the top against the middle",
+      "value": "30.4\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "V2376 Ori b, 2025"
+    },
+    {
+      "what": "highest pl_bmasse",
+      "value": 9534.85221,
+      "where": "exoplanets.csv, row 3680",
+      "who": "2MASS J22501512+2325342 b, 2018"
+    },
+    {
+      "what": "lowest pl_bmasse",
+      "value": 0.02,
+      "where": "exoplanets.csv, row 4",
+      "who": "PSR B1257+12 b, 1994"
+    },
+    {
+      "what": "middle pl_bmasse",
+      "value": 9.34,
+      "where": "median"
+    },
+    {
+      "what": "pl_bmasse: the top against the middle",
+      "value": "1,021\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "2MASS J22501512+2325342 b, 2018"
+    },
+    {
+      "what": "highest pl_eqt",
+      "value": 7777.78,
+      "where": "exoplanets.csv, row 619",
+      "who": "KOI-55 b, 2011"
+    },
+    {
+      "what": "lowest pl_eqt",
+      "value": 1.48,
+      "where": "exoplanets.csv, row 5674",
+      "who": "GJ 900 b, 2024"
+    },
+    {
+      "what": "middle pl_eqt",
+      "value": 757,
+      "where": "median"
+    },
+    {
+      "what": "pl_eqt: the top against the middle",
+      "value": "10.3\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "KOI-55 b, 2011"
+    },
+    {
+      "what": "highest st_teff",
+      "value": 57000,
+      "where": "exoplanets.csv, row 407",
+      "who": "NN Ser d, 2010"
+    },
+    {
+      "what": "lowest st_teff",
+      "value": 415,
+      "where": "exoplanets.csv, row 5291",
+      "who": "WISE J033605.05-014350.4 b, 2023"
+    },
+    {
+      "what": "middle st_teff",
+      "value": 5544,
+      "where": "median"
+    },
+    {
+      "what": "st_teff: the top against the middle",
+      "value": "10.3\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "NN Ser d, 2010"
+    },
+    {
+      "what": "highest st_rad",
+      "value": 88.475,
+      "where": "exoplanets.csv, row 5495",
+      "who": "HD 18438 b, 2023"
+    },
+    {
+      "what": "lowest st_rad",
+      "value": 0.0115,
+      "where": "exoplanets.csv, row 404",
+      "who": "DP Leo b, 2009"
+    },
+    {
+      "what": "middle st_rad",
+      "value": 0.95,
+      "where": "median"
+    },
+    {
+      "what": "st_rad: the top against the middle",
+      "value": "93.1\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "HD 18438 b, 2023"
+    },
+    {
+      "what": "highest sy_dist",
+      "value": 8500,
+      "where": "exoplanets.csv, row 177",
+      "who": "SWEEPS-4 b, 2006"
+    },
+    {
+      "what": "lowest sy_dist",
+      "value": 1.30119,
+      "where": "exoplanets.csv, row 2467",
+      "who": "Proxima Cen b, 2016"
+    },
+    {
+      "what": "middle sy_dist",
+      "value": 348.291,
+      "where": "median"
+    },
+    {
+      "what": "sy_dist: the top against the middle",
+      "value": "24.4\u00d7",
+      "where": "highest \u00f7 median",
+      "who": "SWEEPS-4 b, 2006"
+    }
+  ],
+  "media": [],
+  "palette": [],
+  "structure": {
+    "sheets": [
+      {
+        "name": "exoplanets.csv",
+        "rows": 6477,
+        "columns": [
+          {
+            "name": "pl_name",
+            "type": "label",
+            "filled": 6477,
+            "distinct": 6477
+          },
+          {
+            "name": "hostname",
+            "type": "label",
+            "filled": 6477,
+            "distinct": 4868
+          },
+          {
+            "name": "disc_year",
+            "type": "time",
+            "filled": 6477,
+            "distinct": 34,
+            "perPeriod": {
+              "1992": 2,
+              "1994": 1,
+              "1995": 1,
+              "1996": 6,
+              "1997": 1,
+              "1998": 6,
+              "1999": 13,
+              "2000": 16,
+              "2001": 12,
+              "2002": 29,
+              "2003": 22,
+              "2004": 27,
+              "2005": 36,
+              "2006": 32,
+              "2007": 52,
+              "2008": 62,
+              "2009": 87,
+              "2010": 93,
+              "2011": 141,
+              "2012": 144,
+              "2013": 128,
+              "2014": 872,
+              "2015": 155,
+              "2016": 1503,
+              "2017": 152,
+              "2018": 308,
+              "2019": 194,
+              "2020": 234,
+              "2021": 564,
+              "2022": 367,
+              "2023": 323,
+              "2024": 260,
+              "2025": 246,
+              "2026": 388
+            }
+          },
+          {
+            "name": "discoverymethod",
+            "type": "label",
+            "filled": 6477,
+            "distinct": 11,
+            "groups": {
+              "Transit": 4800,
+              "Radial Velocity": 1206,
+              "Microlensing": 296,
+              "Imaging": 99,
+              "Transit Timing Variations": 29,
+              "Eclipse Timing Variations": 17,
+              "Astrometry": 10,
+              "Orbital Brightness Modulation": 9,
+              "Pulsar Timing": 8,
+              "Pulsation Timing Variations": 2,
+              "Disk Kinematics": 1
+            }
+          },
+          {
+            "name": "disc_facility",
+            "type": "label",
+            "filled": 6477,
+            "distinct": 73
+          },
+          {
+            "name": "pl_orbper",
+            "type": "number",
+            "filled": 6119,
+            "distinct": 6106
+          },
+          {
+            "name": "pl_rade",
+            "type": "number",
+            "filled": 6427,
+            "distinct": 2318
+          },
+          {
+            "name": "pl_bmasse",
+            "type": "number",
+            "filled": 6446,
+            "distinct": 2923
+          },
+          {
+            "name": "pl_eqt",
+            "type": "number",
+            "filled": 5935,
+            "distinct": 3066
+          },
+          {
+            "name": "st_teff",
+            "type": "number",
+            "filled": 6166,
+            "distinct": 2468
+          },
+          {
+            "name": "st_rad",
+            "type": "number",
+            "filled": 6141,
+            "distinct": 2012
+          },
+          {
+            "name": "sy_dist",
+            "type": "number",
+            "filled": 6449,
+            "distinct": 4744
+          },
+          {
+            "name": "ra",
+            "type": "number",
+            "filled": 6477,
+            "distinct": 4865
+          },
+          {
+            "name": "dec",
+            "type": "number",
+            "filled": 6477,
+            "distinct": 4865
+          }
+        ]
+      }
+    ],
+    "rowsFile": "source/rows.json"
+  },
+  "text": "",
+  "warnings": [],
+  "films": [
+    "data film",
+    "race",
+    "year in review"
+  ],
+  "transit": {
+    "example": {
+      "pl_name": "TrES-2 b",
+      "hostname": "TrES-2",
+      "disc_year": 2006,
+      "discoverymethod": "Transit",
+      "disc_facility": "TrES",
+      "pl_orbper": 2.47063,
+      "pl_rade": 15.24424,
+      "pl_bmasse": 473.5667,
+      "pl_eqt": 1466,
+      "st_teff": 5850,
+      "st_rad": 1.12,
+      "sy_dist": 215.32,
+      "ra": 286.8085258,
+      "dec": 49.3164211
+    },
+    "record": 184,
+    "daysPerOrbitRounded": 2.47,
+    "transitShare": 74,
+    "observations": "https://archive.stsci.edu/missions/kepler/lightcurves/0114/011446443/kplr011446443-2009166043257_llc.fits",
+    "where": "KIC 11446443, Kepler Q1, time in days from BKJD 144.9989, corrected flux divided by the quarter median of valid quality-zero samples. Host position agrees within 0.2 arcseconds.",
+    "method": "https://science.nasa.gov/exoplanets/how-do-we-find-exoplanets/"
+  }
+}

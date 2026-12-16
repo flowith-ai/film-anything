@@ -1,0 +1,13 @@
+{
+  "title": "HBB · A message in red",
+  "logline": "A row of letters becomes a chain, sheds its first bead and folds into part of an oxygen carrier.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 34.4,
+  "page": "index.html",
+  "sound": "sound/mix.m4a",
+  "props": {}
+}

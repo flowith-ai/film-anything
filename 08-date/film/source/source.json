@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "kind": "date",
+  "title": "23 October 1998, 21:40, Kyoto. The night she was born.",
+  "origin": {
+    "typed": "23 October 1998, 21:40, Kyoto. The night she was born."
+  },
+  "facts": [
+    {
+      "what": "date",
+      "value": "23 October 1998",
+      "where": "as typed"
+    },
+    {
+      "what": "time there",
+      "value": "21:40",
+      "where": "as typed"
+    },
+    {
+      "what": "place",
+      "value": "Kyoto",
+      "where": "as typed"
+    },
+    {
+      "what": "dedication",
+      "value": "The night she was born.",
+      "where": "as typed"
+    },
+    {
+      "what": "reference location",
+      "value": {
+        "latitude": 35.0211,
+        "longitude": 135.7538,
+        "height": 0
+      },
+      "where": "Kyoto city centre, rounded city reference, https://www.geonames.org/1857910/kyoto.html ; not a birth address"
+    },
+    {
+      "what": "local time to UTC",
+      "value": "1998-10-23T12:40:00.000Z",
+      "where": "Asia/Tokyo; IANA tzdb via Python zoneinfo: https://data.iana.org/time-zones/tzdb/asia"
+    },
+    {
+      "what": "local sky",
+      "value": {
+        "Sun": {
+          "az": 303.1289020187922,
+          "alt": -53.500124700662184,
+          "geometricAltitude": -53.76338194783966
+        },
+        "Moon": {
+          "az": 270.4586595323141,
+          "alt": -29.564910136698003,
+          "geometricAltitude": -30.000801362622937
+        },
+        "Jupiter": {
+          "az": 190.7104476578936,
+          "alt": 48.67463897504438,
+          "geometricAltitude": 48.65978348656569
+        },
+        "Saturn": {
+          "az": 124.50505112047423,
+          "alt": 51.12587898050416,
+          "geometricAltitude": 51.11225719987812
+        }
+      },
+      "where": "Astronomy Engine 2.1.19; tools/sky.cjs. https://github.com/cosinekitty/astronomy"
+    },
+    {
+      "what": "moonset UTC",
+      "value": "1998-10-23T10:10:10.962Z",
+      "where": "Astronomy Engine 2.1.19; tools/sky.cjs. https://github.com/cosinekitty/astronomy"
+    },
+    {
+      "what": "stellar catalogue",
+      "value": "J2000 stars from XHIP (Anderson & Francis), encoded by Olaf Frohn",
+      "where": "https://github.com/ofrohn/d3-celestial/blob/master/data/stars.6.json"
+    }
+  ],
+  "media": [
+    "assets/city.webp",
+    "assets/sleep.webp"
+  ],
+  "palette": [
+    "#0d2137",
+    "#335974",
+    "#e7b55f",
+    "#ffecca",
+    "#bc3923"
+  ],
+  "structure": {
+    "instant": "1998-10-23T21:40:00+09:00",
+    "utc": "1998-10-23T12:40:00.000Z",
+    "observer": {
+      "latitude": 35.0211,
+      "longitude": 135.7538,
+      "height": 0
+    },
+    "moonsetUTC": "1998-10-23T10:10:10.962Z",
+    "bodies": {
+      "Sun": {
+        "az": 303.1289020187922,
+        "alt": -53.500124700662184,
+        "geometricAltitude": -53.76338194783966
+      },
+      "Moon": {
+        "az": 270.4586595323141,
+        "alt": -29.564910136698003,
+        "geometricAltitude": -30.000801362622937
+      },
+      "Jupiter": {
+        "az": 190.7104476578936,
+        "alt": 48.67463897504438,
+        "geometricAltitude": 48.65978348656569
+      },
+      "Saturn": {
+        "az": 124.50505112047423,
+        "alt": 51.12587898050416,
+        "geometricAltitude": 51.11225719987812
+      }
+    }
+  },
+  "text": "23 October 1998, 21:40, Kyoto. The night she was born."
+}

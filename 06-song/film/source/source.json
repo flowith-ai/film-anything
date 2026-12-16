@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "kind": "sound",
+  "title": "aria",
+  "origin": {
+    "file": "aria.ogg",
+    "bytes": 5690264,
+    "sha256": "c6b232e71e0c2a615c74ad119692db7f618173bc1c5452e0c6d4875990634d14"
+  },
+  "facts": [
+    {
+      "what": "length, seconds",
+      "value": 299.52,
+      "where": "aria.ogg"
+    },
+    {
+      "what": "tempo, beats a minute",
+      "value": 163.5,
+      "where": "estimate, confidence 0.33"
+    },
+    {
+      "what": "hits",
+      "value": 753,
+      "where": "onsets found"
+    },
+    {
+      "what": "loudest moment, seconds",
+      "value": 150.67,
+      "where": "measured"
+    },
+    {
+      "what": "quietest moment, seconds",
+      "value": 0.5,
+      "where": "measured"
+    },
+    {
+      "what": "silences",
+      "value": "0–1.73s, 73.33–74.93s, 75.93–76.43s, 147.8–148.67s, 220.63–221.23s, 296.37–297s, 298.47–299.2s",
+      "where": "measured"
+    }
+  ],
+  "media": [
+    {
+      "file": "source/aria.ogg",
+      "what": "the sound",
+      "seconds": 299.52
+    }
+  ],
+  "palette": [],
+  "structure": {
+    "curvesFile": "source/sound.json",
+    "curves": "30 readings a second: loud, low, mid, high (0–1); hits = onset times in seconds",
+    "tempo": {
+      "bpm": 163.5,
+      "confidence": 0.33
+    }
+  },
+  "text": "",
+  "warnings": [],
+  "films": [
+    "music film",
+    "lyric film",
+    "visual podcast"
+  ]
+}

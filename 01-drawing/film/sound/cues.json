@@ -1,0 +1,52 @@
+{
+ "seconds": 43.75,
+ "lufs": -14.5,
+ "music": [
+  {
+   "file": "lesson.wav",
+   "at": 0,
+   "gain": -9,
+   "fadeOut": 0.1
+  },
+  {
+   "file": "ride.wav",
+   "at": 0,
+   "seconds": 26.13,
+   "gain": -4.5,
+   "fadeOut": 0.05
+  },
+  {
+   "file": "name.wav",
+   "at": 0,
+   "gain": -9,
+   "fadeOut": 0.6
+  }
+ ],
+ "effects": [
+  {
+   "file": "scratch.wav",
+   "at": 0,
+   "gain": -3
+  },
+  {
+   "file": "taps.wav",
+   "at": 0,
+   "gain": -3
+  },
+  {
+   "file": "hooves.wav",
+   "at": 0,
+   "gain": -5.5
+  },
+  {
+   "file": "events.wav",
+   "at": 0,
+   "gain": -2
+  },
+  {
+   "file": "air.wav",
+   "at": 0,
+   "gain": 0
+  }
+ ]
+}

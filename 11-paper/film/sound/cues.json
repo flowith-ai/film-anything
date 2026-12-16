@@ -1,0 +1,136 @@
+{
+ "seconds": 75.5,
+ "voice": [
+  {
+   "file": "voice/01.wav",
+   "at": 1.95,
+   "gain": 0
+  },
+  {
+   "file": "voice/02.wav",
+   "at": 3.6,
+   "gain": 0
+  },
+  {
+   "file": "voice/03.wav",
+   "at": 7.2,
+   "gain": 0
+  },
+  {
+   "file": "voice/04.wav",
+   "at": 10.6,
+   "gain": 0
+  },
+  {
+   "file": "voice/05.wav",
+   "at": 14,
+   "gain": 0
+  },
+  {
+   "file": "voice/06.wav",
+   "at": 17.7,
+   "gain": 0
+  },
+  {
+   "file": "voice/07.wav",
+   "at": 19.3,
+   "gain": 0
+  },
+  {
+   "file": "voice/08.wav",
+   "at": 26,
+   "gain": 0
+  },
+  {
+   "file": "voice/09.wav",
+   "at": 29.6,
+   "gain": 0
+  },
+  {
+   "file": "voice/10.wav",
+   "at": 31.9,
+   "gain": 0
+  },
+  {
+   "file": "voice/11a.wav",
+   "at": 35.05,
+   "gain": 0
+  },
+  {
+   "file": "voice/11b.wav",
+   "at": 35.9,
+   "gain": 0
+  },
+  {
+   "file": "voice/11c.wav",
+   "at": 36.75,
+   "gain": 0
+  },
+  {
+   "file": "voice/12.wav",
+   "at": 37.8,
+   "gain": 0
+  },
+  {
+   "file": "voice/13.wav",
+   "at": 39.65,
+   "gain": 0
+  },
+  {
+   "file": "voice/14.wav",
+   "at": 43.4,
+   "gain": 0
+  },
+  {
+   "file": "voice/15.wav",
+   "at": 44.8,
+   "gain": 0
+  },
+  {
+   "file": "voice/16.wav",
+   "at": 46.5,
+   "gain": 0
+  },
+  {
+   "file": "voice/17.wav",
+   "at": 55.05,
+   "gain": 0
+  },
+  {
+   "file": "voice/18.wav",
+   "at": 58.35,
+   "gain": 0
+  },
+  {
+   "file": "voice/19.wav",
+   "at": 61.2,
+   "gain": 0
+  },
+  {
+   "file": "voice/20.wav",
+   "at": 63.8,
+   "gain": 0
+  }
+ ],
+ "music": [
+  {
+   "file": "music.wav",
+   "gain": -4,
+   "duck": 5,
+   "fadeOut": 2.4
+  },
+  {
+   "file": "bells.wav",
+   "gain": -5,
+   "duck": 2,
+   "fadeOut": 2
+  }
+ ],
+ "effects": [
+  {
+   "file": "world.wav",
+   "gain": -3
+  }
+ ],
+ "lufs": -16
+}

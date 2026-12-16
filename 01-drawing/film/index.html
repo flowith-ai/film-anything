@@ -1,0 +1,155 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>As far as К</title>
+<script src="film.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }</script>
+<style>
+  @font-face { font-family: "Old Standard"; src: url(OldStandardTT-Regular.ttf); }
+  body { margin: 0; background: #1a120a; overflow: hidden; position: relative } canvas { display: block }
+  .photo { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; background: url(case.jpg) 0 0 / 100% 100%; width: 2607px; height: 1728px }
+  #case { -webkit-mask: url(case-mask.png) 0 0 / 100% 100%; mask: url(case-mask.png) 0 0 / 100% 100% }
+  #words { position: absolute; left: 0; top: 0; color: #2b1a08; font-family: "Old Standard"; transform-origin: 0 0; white-space: nowrap }
+  .gloss { position: absolute; left: 0; top: 0; transform-origin: 0 0; font: 27px/1 'Old Standard'; color: #43250f; opacity: 0 }
+  #words div { opacity: 0 } #w1 { font-size: 74px; line-height: 1 } #w2 { font-size: 41px; line-height: 1.2; margin-top: 12px }
+</style>
+<canvas></canvas><div class="photo" id="case"></div><div class="photo" id="whole"></div>
+<div class="gloss" id="gk">К</div><div class="gloss" id="gloss">Onfim</div><div id="words"><div id="w1">He got as far as К.</div><div id="w2">Onfim, six or seven years old. Novgorod, about 1250.</div></div>
+<script type="module">
+  import * as THREE from "three";
+  import { lens, studio } from "./lens.js";
+  import { SCARS, CROP } from "./data.js";
+  import { P3, U, OX, OY, skin, Grooves, barkMaterial } from "./bark.js";
+  import * as S from "./story.js";
+  const { T, clamp, lerp, soft, ramp, hash } = S, { keys } = film, $ = film.$, draft = devicePixelRatio < 1;
+  const tex = (f, srgb) => film.wait(new THREE.TextureLoader().loadAsync(f)).then((t) => { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; });
+
+  const renderer = new THREE.WebGLRenderer({ canvas: $("canvas"), antialias: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(devicePixelRatio); renderer.setSize(film.width, film.height); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, film.width / film.height, 0.05, 220), HF = Math.tan((12 * Math.PI) / 180) * (film.width / film.height);
+  scene.background = new THREE.Color("#0c0805");
+  scene.environment = studio(renderer, [{ at: [-7, 5, 6], size: [5, 4], power: 6, color: 0xfff1dc }, { at: [6, -4, 7], size: [3, 6], power: 2, color: 0xdfe9ff }], { room: 0x1c1815 }); scene.environmentIntensity = 0.35;
+  const lamp = (c) => { const l = new THREE.DirectionalLight(c, 1); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0006; l.shadow.normalBias = 0.004; scene.add(l, l.target); return l; };
+  const key = lamp("#ffeacb"), sky = lamp("#dfe8f6");
+
+  const G = new Grooves(renderer, 14000), [tBark, tEdge] = await Promise.all([tex("bark.png", true), tex("edge.png")]), tSkin = skin(renderer);
+  const u = { tSkin: { value: tSkin }, tBark: { value: tBark }, tEdge: { value: tEdge }, tG0: { value: G.rt.textures[0] }, tG1: { value: G.rt.textures[1] }, uRes: { value: new THREE.Vector2(G.rt.width, G.rt.height) }, uFree: { value: 0 }, uGobo: { value: 0 }, uTone: { value: 1 }, uRelief: { value: 1 }, uCrop: { value: new THREE.Vector4(...CROP) } };
+  const bark = new THREE.Mesh(new THREE.PlaneGeometry(400, 160), barkMaterial(u)); bark.receiveShadow = true; scene.add(bark);
+  const desk = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), barkMaterial(u, { desk: true })); desk.position.z = -0.16; desk.receiveShadow = true; scene.add(desk);
+  scene.onBeforeRender = (r, s, c) => G.render(r, c);
+
+  /* ---------- the bark's own scars: his real ones on his piece, more of the same kind for the country he rides through ---------- */
+  const scarsHere = [], scarsFar = [];
+  const putScar = (list, pts, dx, dy, kw, flip, sy) => { const q = pts.map((p) => [dx + (flip ? -1 : 1) * p[0], dy + p[1] * sy, p[2] * kw]); for (let i = 1; i < q.length; i++) list.push([q[i - 1][0], q[i - 1][1], q[i][0], q[i][1], Math.max(1, q[i - 1][2]), Math.max(1, q[i][2])]); };
+  for (const s of SCARS) putScar(scarsHere, s, 0, 0, 1.0, false, 1);
+  const shapes = SCARS.filter((s) => s.length > 13 && s[0][0] < 1500 && s[0][0] > 480).map((s) => { const cx = s.reduce((a, p) => a + p[0], 0) / s.length, cy = (s[0][1] + s.at(-1)[1]) / 2; return s.filter((p, i) => i % 3 === 0 || i === s.length - 1).map((p) => [p[0] - cx, p[1] - cy, p[2]]); });
+  for (let i = -62; i < 26; i++) for (let j = -3; j < 8; j++) { const k = i * 37 + j * 113, x = i * 205 + 100 * (j & 1) + (hash(k) - 0.5) * 150, y = j * 265 + (hash(k + 0.3) - 0.5) * 190; if (hash(k + 0.7) < 0.34 || (x > 350 && x < 1640 && y > 250 && y < 1420)) continue; const sh = shapes[Math.floor(hash(k + 0.5) * shapes.length)]; putScar(scarsFar, sh, x, y, 0.85 + hash(k + 0.9) * 0.75, hash(k + 0.2) < 0.5, 0.7 + hash(k + 0.1) * 0.75); }
+
+  /* ---------- an iron stylus ---------- */
+  const prof = [[0.2, 0], [0.9, 1.0], [1.5, 4], [2.9, 22], [5.6, 70], [8.6, 140], [10.8, 230], [11.6, 330], [11.2, 420], [14.5, 428], [14.8, 437], [11, 447], [14.5, 457], [14.8, 466], [10.8, 476], [11.6, 700], [11, 1000], [10, 1300]].map(([r, h]) => new THREE.Vector2(r / U, h / U));
+  const iron = new THREE.MeshStandardMaterial({ color: "#5d5853", metalness: 0.82, roughness: 0.40, envMapIntensity: 3.6 });
+  iron.envMap = scene.environment; iron.onBeforeCompile = (s) => { s.uniforms.tSkin = u.tSkin; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vI;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvI = vec2(atan(position.x, position.z) * .5, position.y);"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vI; uniform sampler2D tSkin;").replace("#include <roughnessmap_fragment>", "vec4 k = texture2D(tSkin, vI * vec2(.5, .32)); float roughnessFactor = roughness + (k.b - .5) * .35;").replace("#include <color_fragment>", "vec4 k0 = texture2D(tSkin, vI * vec2(.7, .21) + .4); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.20,.085,.035), smoothstep(.62,.85,k0.b) * .45);").replace("#include <normal_fragment_maps>", "normal = normalize(normal + vec3(k.r, k.g, 0.) * .25);"); };
+  const stylus = new THREE.Mesh(new THREE.LatheGeometry(prof.length ? new THREE.SplineCurve(prof.slice(0, 9)).getPoints(60).concat(prof.slice(9)) : prof, 72), iron); stylus.castShadow = stylus.receiveShadow = true; scene.add(stylus);
+
+  /* ---------- shavings: every scratch throws some ---------- */
+  const chips = []; {
+    const add = (x, y, t, n, sp, kick, life, blow, fly = 1) => { for (let i = 0; i < n; i++) { const k = chips.length, a = hash(k) * 6.283, r = sp * (0.35 + hash(k + 0.4)); chips.push({ x, y, t: t + hash(k + 0.6) * 0.03, dx: Math.cos(a) * r + kick[0], dy: Math.sin(a) * r * 0.8 + kick[1], up: (0.4 + hash(k + 0.8)) * sp * 0.9 * fly, air: (0.16 + hash(k + 0.1) * 0.2) * (fly > 1 ? 1.7 : 1), s: 0.55 + 1.5 * hash(k + 0.25) ** 2.2, r: hash(k + 0.33) * 6.28, life, blow, curl: hash(k + 0.77) < 0.3 }); } };
+    for (const n in S.MADE) { const m = S.MADE[n], I = S.ink[n]; if (!I) continue; const pen = m.pen, late = m.a > T.still, gap = pen ? 4.2 : 15; for (let d = 2; d < I.len; d += gap * (0.6 + hash(d + m.a) * 0.8)) { const p = S.at(I, m.rev ? I.len - d : d); let lo = m.a, hi = m.b; for (let i = 0; i < 14; i++) { const q = (lo + hi) / 2; S.progress(n, q) * I.len < d ? (lo = q) : (hi = q); } if (lo < -0.4) continue; add(p[0], p[1], lo, 1, pen ? 8 : 7, [0, 0], 99, late ? T.blow : pen && m.a < T.run ? T.ride : T.ride); } }
+    for (const h of S.HOOFS) add(h.x, h.y, h.t, draft ? 8 : 18, 70, [60, -46], 1.4, 0, 1.5);
+    const blow = (x, y, t, n, sp, kick) => { add(x, y, t, n, sp, kick, 1.5, 0, 1.6); }; blow(1356, 922, T.hit, 46, 95, [-70, -30]); blow(1110, 1200, T.hit + 1.38, 54, 120, [-30, 10]);
+  }
+  const cgeo = new THREE.BoxGeometry(1, 1, 1, 5, 1, 1); { const p = cgeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setXYZ(i, Math.sin(x * 2.1) * 1.2, p.getY(i) * (1 - Math.abs(x) * 1.1) * 0.75, p.getZ(i) * 0.13 + (1 - Math.cos(x * 2.1)) * 0.75); } cgeo.computeVertexNormals(); }
+  const chipMesh = new THREE.InstancedMesh(cgeo, new THREE.MeshStandardMaterial({ roughness: 0.85 }), 1600); chipMesh.castShadow = chipMesh.receiveShadow = true; chipMesh.frustumCulled = false; scene.add(chipMesh);
+  const tint = ["#c9a878", "#a87b49", "#e1cfae", "#8a5c33"].map((c) => new THREE.Color(c)), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3();
+  const setChips = (t) => {
+    let n = 0; for (let i = 0; i < chips.length && n < 1600; i++) { const c = chips[i], a = t - c.t; if (a < 0 || a > c.life || (c.life > 50 && t >= c.blow + 1.2)) continue; const land = clamp(a / c.air), e = 1 - (1 - land) ** 2; let x = c.x + c.dx * e, y = c.y + c.dy * e, z = 4 * c.up * land * (1 - land) + 0.7, s = c.s * (c.life < 50 ? 5.6 : 0.82) * Math.min(1, a * 30), r = c.r + (1 - land) * 5;
+      if (c.life < 50) s *= 1 - ramp(a, c.life * 0.6, c.life);
+      if (c.blow && t > c.blow) { const b = Math.max(0, t - c.blow - hash(i + 0.15) * 0.22); x += 900 * b * b * (0.6 + hash(i)) + 60 * b; y += 320 * b * b * (hash(i + 0.5) - 0.35); z += 260 * b * b * hash(i + 0.9); r += b * 14; s *= 1 - ramp(b, 0.5, 0.9); }
+      if (s < 0.02) continue; E.set(r * 0.7 * (1 - land) + (c.curl ? 0.5 : 0), r * 0.4 * (1 - land), r); M4.compose(P3(x, y, z), Q.setFromEuler(E), V1.setScalar((s * (c.curl ? 1.7 : 1.15)) / U)); chipMesh.setMatrixAt(n, M4); chipMesh.setColorAt(n, tint[i & 3]); n++; }
+    chipMesh.count = n; chipMesh.instanceMatrix.needsUpdate = true; if (chipMesh.instanceColor) chipMesh.instanceColor.needsUpdate = true;
+  };
+
+  /* ---------- peeling curls of bark, the only things that stand up in his country ---------- */
+  const curls = new THREE.Group(); scene.add(curls);
+  const curlMat = new THREE.MeshStandardMaterial({ roughness: 0.7, side: THREE.DoubleSide, vertexColors: true });
+  curlMat.onBeforeCompile = (s) => { s.uniforms.tSkin = u.tSkin; s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vI;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvI = uv;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vI; uniform sampler2D tSkin;").replace("#include <color_fragment>", "#include <color_fragment>\nvec4 k = texture2D(tSkin, vI); diffuseColor.rgb *= .66 + .6*k.b; if (!gl_FrontFacing) diffuseColor.rgb *= vec3(1.0,.70,.46);").replace("#include <normal_fragment_maps>", "normal = normalize(normal + vec3(k.rg*.35, 0.));"); };
+  const curl = (x, y, h, R, turns, dir, seed) => { // peels away from the line x, rolling towards dir
+    const A = 40, B = 24, pos = [], uv = [], col = [], idx = []; for (let j = 0; j <= B; j++) { const v = j / B, y0 = (v - 0.5) * h, rag = 1 - 0.5 * Math.abs(v - 0.5) ** 3 * 8 - 0.22 * hash(seed + Math.round(v * 7)) * Math.sin(v * 9 + seed), len = turns * Math.max(0.15, rag); let a = 0, px = 0, pz = 0; for (let i = 0; i <= A; i++) { const w = i / A, th = w * len, r = R * (1 - 0.42 * w) * (1 + 0.12 * Math.sin(v * 5 + seed)); if (i) { const d = len / A; px += Math.cos(th) * r * d; pz += Math.sin(th) * r * d; } const p = P3(x + dir * px, y + y0 + 6 * Math.sin(w * 3 + seed), pz); pos.push(p.x, p.y, p.z); uv.push((x + dir * px * 0.3 + w * 120) / 320, (y + y0) / 320); const e = 1 - 0.35 * w; col.push(0.86 * e, 0.74 * e, 0.56 * e); } }
+    for (let j = 0; j < B; j++) for (let i = 0; i < A; i++) { const k = j * (A + 1) + i; idx.push(k, k + 1, k + A + 1, k + 1, k + A + 2, k + A + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, curlMat); m.castShadow = m.receiveShadow = true; curls.add(m); };
+  for (let i = 0; i < 26; i++) { const x = -600 - i * 385 + (hash(i) - 0.5) * 200, low = i % 3 !== 0; curl(x, low ? 1370 + hash(i + 0.3) * 260 : 170 + hash(i + 0.6) * 110, 150 + hash(i + 0.4) * 210, 26 + hash(i + 0.2) * 34, 2.4 + hash(i + 0.5) * 2.2, hash(i + 0.8) < 0.5 ? 1 : -1, i * 3.7); }
+
+  /* ---------- the camera ---------- */
+  // what it follows, worked out once from the first second so that any frame can be filmed alone
+  const HZ = 240, track = (a, b, target, k, d) => { const n = Math.ceil((b - a) * HZ) + 2, o = new Float32Array(n * 2); let p = target(a).slice(), v = [0, 0]; for (let i = 0; i < n; i++) { const q = target(a + i / HZ); for (const j of [0, 1]) { v[j] += ((q[j] - p[j]) * k - v[j] * d) / HZ; p[j] += v[j] / HZ; o[2 * i + j] = p[j]; } } return (t) => { const f = clamp((t - a) * HZ, 0, n - 1.001), i = Math.floor(f), w = f - i; return [lerp(o[2 * i], o[2 * i + 2], w), lerp(o[2 * i + 1], o[2 * i + 3], w)]; }; };
+  let last = [1200, 455]; const centre = (L) => { const p = Object.keys(S.ink).filter((n) => new RegExp(`^${L}\\d$`).test(n)).flatMap((n) => S.ink[n].p), x = p.map((q) => q[0]), y = p.map((q) => q[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2]; }, mid = Object.fromEntries(S.LETTERS.map(([L]) => [L, centre(L)]));
+  const R = T.run, part = (n, a, b, t, rev) => { const I = S.ink[n], w = clamp((t - a) / (b - a)); return S.at(I, (rev ? 1 - w : w) * I.len); };
+  const hand = track(-0.5, T.ride + 0.2, (t) => {
+    if (t < T.stop) { let c = mid.A; for (const [L, a] of S.LETTERS) if (t > a - 0.24) c = mid[L]; const p = S.pen(Math.max(0, t)); return [lerp(c[0], p ? p.x : c[0], 0.35) + 4, lerp(c[1], p ? p.y : c[1], 0.3)]; }
+    if (t < R - 0.5) return [1522, 590]; if (t < R) return [1505, 835];
+    if (t < R + 1.55) { const p = S.at(S.ink.back, S.progress("back", t) * S.ink.back.len); return [p[0] - 40, p[1] - 10]; }
+    return t < R + 3.3 ? [1130, 845] : [1139, 512]; }, 24, 9.8);
+  const ride = track(T.ride, T.low + 0.2, (t) => [1185 + S.where(Math.min(T.low, t + 0.4)), 850], 16, 8);
+  const glide = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t < k[i][0]) { const u = (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]); return lerp(k[i - 1][1], k[i][1], soft(u)); } return k.at(-1)[1]; };
+  // { x, y: what it looks at, w: how much bark fits across, ax, ay: degrees round to the left and up from below, ap: how open the lens is, f: what is sharp }
+  const CUT = [S.RIDE0 + 5 * S.CYCLE, S.RIDE0 + 6.5 * S.CYCLE], VAST = S.RIDE0 + 11 * S.CYCLE;
+  function view(t) {
+    const d = film.drift(t, 1, 5);
+    if (t < T.run) { const c = hand(t); return { x: c[0], y: c[1], w: glide(t, [[0, 118], [1.4, 150], [2.8, 265], [4.6, 410], [5.6, 350], [8.1, 220], [9.4, 225], [T.run, 330]]), ax: -8 + d[0] * 0.5, ay: 33 + d[1] * 0.5, ap: 0.028, pen: 0.5 }; }
+    if (t < T.ride) { const c = hand(t), w = Math.exp(glide(t, [[R, Math.log(330)], [R + 1.15, Math.log(620)], [R + 2.35, Math.log(1590)], [R + 3.0, Math.log(1540)], [R + 4.5, Math.log(205)], [T.ride, Math.log(182)]])); return { x: c[0], y: c[1], w, ax: glide(t, [[R, -8], [R + 2.4, 6], [R + 4.5, -6]]) + d[0] * 0.5, ay: glide(t, [[R, 33], [R + 2.2, 15], [R + 4.4, 24]]), ap: 0.03 * clamp(700 / w, 0.4, 1) }; }
+    if (t < CUT[0]) { const c = ride(t), k = ramp(t, T.ride, CUT[0]); return { x: c[0] + lerp(10, -150, k), y: lerp(800, 762, k), w: lerp(1500, 1480, k), ax: lerp(4, -14, k), ay: lerp(14, 25, k), ap: 0.04, f: [c[0], 800] }; }
+    if (t < CUT[1]) { const X = S.where(t), k = (t - CUT[0]) / (CUT[1] - CUT[0]); return { x: X + lerp(1180, 1090, k), y: 1035, w: 800, ax: lerp(-14, -24, k), ay: 30, fov: 34, ap: 0.035, f: [X + 1060, 1120] }; }
+    if (t < T.low) { const X = S.where(t), k = (t - CUT[1]) / (T.low - CUT[1]); return { x: X + lerp(1000, 1060, k), y: lerp(600, 580, k) + 0.6 * S.bob(t), w: lerp(640, 540, k), ax: lerp(30, 22, k), ay: 18, ap: 0.05, f: [X + 1130, 510] }; }
+    if (t < VAST) { const X = S.where(t), k = (t - T.low) / (VAST - T.low); return { x: X + lerp(1020, 1110, k), y: lerp(725, 745, k), w: lerp(1560, 1660, k), ax: lerp(-41, -33, k), ay: lerp(26, 22, k), fov: 42, ap: 0.05, f: [X + 1010, 700] }; }
+    if (t < T.meet) { const X = S.where(t), k = (t - VAST) / (T.meet - VAST); return { x: X + lerp(1500, 1180, soft(k)), y: lerp(930, 880, k), w: lerp(4300, 3300, soft(k)), ax: lerp(-20, -10, k), ay: lerp(43, 37, k), fov: 34, ap: 0.018, f: [X + 1180, 850] }; }
+    if (t < T.name - 0.6) { const k = ramp(t, T.meet + 0.5, T.hit + 0.02), e = ramp(t, T.hit, T.still + 0.2); return { x: lerp(1362, 1262, k) - 60 * e, y: lerp(938, 815, k) + 46 * e, w: Math.exp(lerp(Math.log(400), Math.log(1480), k)) + 215 * e, ax: lerp(16, 7, k) * (1 - e * 0.7), ay: lerp(27, 22, k) * (1 - e * 0.5), ap: lerp(0.05, 0.03, e), f: [lerp(1350, 1300, k), lerp(910, 1000, k)] }; }
+    const a = ramp(t, T.name - 0.6, T.name + 0.5), p = ramp(t, T.pull, T.pull + 4.3), end = ramp(t, T.pull + 4, T.end + 2), s = clamp((t - T.name) / (T.pull - T.name));
+    const w0 = lerp(620, 545, s), w = Math.exp(lerp(Math.log(w0), Math.log(2350), p)) * (1 - 0.035 * end), q = (w - w0) / (2350 * (1 - 0.035 * end) - w0);
+    return { x: lerp(1262, 1195, q) + lerp(14, 0, q) * (1 - s), y: lerp(622, 944, q), w, ax: -9 * (1 - ramp(t, T.name + 1.5, T.pull - 0.1)), ay: 24 * (1 - ramp(t, T.name + 1.5, T.pull - 0.1)), ap: 0.022 * (1 - ramp(t, T.pull - 0.6, T.pull)), f: [1270, 600] };
+  }
+  const focus = new THREE.Vector3(), axis = new THREE.Vector3(), upY = new THREE.Vector3(0, 1, 0);
+  function aim(t, L) {
+    const v = view(t), fov = v.fov || 24, D = v.w / U / 2 / (Math.tan((fov * Math.PI) / 360) * (film.width / film.height)), ax = (v.ax * Math.PI) / 180, ay = (v.ay * Math.PI) / 180; V1.copy(P3(v.x, v.y)); camera.position.set(V1.x + D * Math.sin(ax) * Math.cos(ay), V1.y - D * Math.sin(ay), D * Math.cos(ax) * Math.cos(ay)); camera.up.set(0, 1, 0); camera.lookAt(V1);
+    camera.fov = fov; camera.near = D * 0.05; camera.far = D * 40; camera.updateProjectionMatrix(); const pn = v.pen ? S.pen(t) : null; focus.copy(pn ? P3(lerp(v.x, pn.x, 0.7), lerp(v.y, pn.y, 0.7)) : v.f ? P3(...v.f) : V1); return v;
+  }
+
+  /* ---------- the light ---------- */
+  function light(t, v) {
+    const free = t >= T.ride && t < T.name - 0.6, riding = t >= T.ride && t < T.meet, p = ramp(t, T.pull, T.pull + 3.5);
+    let az, el, kp, sp, go; // degrees round from the right, degrees up, power
+    if (t < T.ride) { az = lerp(142, 128, ramp(t, T.run, T.ride)); el = lerp(27, 21, ramp(t, T.run, T.run + 3)); kp = 6.6; sp = 1.05; go = 0; }
+    else if (riding) { const k = ramp(t, T.ride, T.low); az = lerp(118, 62, k); el = lerp(22, 17, k); kp = lerp(6.4, 8.2, k); sp = 0.5; go = 0.62 * ramp(t, T.ride + 0.4, T.ride + 1.4); if (t >= VAST) { az = 38; el = 17; kp = 9.6; } else if (t >= T.low) { az = 52; el = 20; kp = 9; } else if (t >= CUT[1]) { az = 120; el = 22; kp = 7; } }
+    else if (free) { const k = ramp(t, T.hit + 0.1, T.still); az = lerp(58, 128, k); el = lerp(19, 27, k); kp = lerp(7.4, 5.4, k); sp = lerp(0.55, 0.85, k); go = 0.55 * (1 - k); }
+    else { az = 128; el = lerp(27, 52, p); kp = lerp(5.4, 3.4, p); sp = lerp(0.85, 1.6, p); go = 0; }
+    const D = (v.w / U) * (v.fov ? 1.25 : 1), a = (az * Math.PI) / 180, e = (el * Math.PI) / 180, R = D * 1.1 + 1.2, c = P3(v.x, v.y);
+    key.target.position.copy(c); key.position.copy(c).add(V2.set(Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)).multiplyScalar(R * 3)); key.intensity = kp; sky.intensity = sp; sky.target.position.copy(c);
+    for (const l of [key, sky]) { const s = l.shadow.camera, r = D * (riding && t >= T.low ? 1.1 : 0.72) + 0.15; s.left = s.bottom = -r; s.right = s.top = r; s.near = 0.1; s.far = R * 6 + 8; s.updateProjectionMatrix(); l.target.updateMatrixWorld(); }
+    soft2[1] = R * 3 * 0.075; return { free, go };
+  }
+  const soft2 = [key, 0.3];
+  const dome = { position: sky.position, target: sky.target, updateMatrixWorld: () => {} };
+
+  let V = null, stillG = -1;
+  const place = (t) => {
+    V = aim(t); const L = light(t, V), free = L.free; u.uFree.value = free ? 1 : 0; u.uGobo.value = L.go; desk.visible = !free; curls.visible = t >= T.low && t < T.meet; u.uTone.value = 1;
+    G.start(); S.scratches(t, (x0, y0, x1, y1, w, d0, d1, along) => G.put(x0, y0, x1, y1, w, w, d0, d1, 0, along));
+    for (const s of scarsHere) G.put(s[0], s[1], s[2], s[3], s[4], s[5], 1, 1, 1, 0);
+    if (free) { const far = V.fov ? 2.6 : 0.95; for (const s of scarsFar) if (s[0] > V.x - V.w * (V.fov ? 1.3 : 0.95) && s[0] < V.x + V.w * far) G.put(s[0], s[1], s[2], s[3], s[4], s[5], 0.66, 0.66, 1, 0); } G.end();
+    const p = S.pen(t); stylus.visible = !!p && p.z < 415;
+    if (p) { stylus.position.copy(P3(p.x, p.y, p.z - (p.on ? 2.2 : 0))); const w = film.noise(t * 1.3, 2) * 0.05; axis.set(0.62 + w + p.z * 0.0002, 0.10 + film.noise(t * 1.1, 8) * 0.05, 0.80).normalize(); stylus.quaternion.setFromUnitVectors(upY, axis); }
+    setChips(t);
+  };
+  const cam = lens(renderer, scene, camera, {
+    samples: (t) => (draft ? 14 : t > T.ride && t < T.still ? 72 : 60), aperture: () => (V ? (V.ap * V.w) / 118 * 0.62 : 0), focus: () => focus, shutter: (t) => (t > T.pull + 2 ? 0 : t > T.ride && t < T.still ? 0.34 : 0.5), soft: [soft2], dome: sky, domeRadius: 30, look: "neutral", exposure: (t) => 0.28 * ramp(t, T.ride - 0.01, T.ride) * (1 - ramp(t, T.still, T.name)), grain: 0.014, vignette: (t) => (t > T.pull ? 0.16 * (1 - ramp(t, T.pull, T.pull + 2)) : 0.16),
+  });
+
+  const photo = film.$$(".photo"), words = $("#words"), w1 = $("#w1"), w2 = $("#w2");
+  film.seek = (t) => {
+    V = view(t); const done = t > T.pull + 3.4; const cuts = [-9, T.ride, CUT[0], CUT[1], T.low, VAST, T.meet, 99], i = cuts.findIndex((c, i) => t >= c - 1e-6 && t < cuts[i + 1] - 1e-6); if (!done) cam.shoot(t, (s) => place(clamp(s, cuts[i], cuts[i + 1] - 1e-4)));
+    const k = film.width / V.w, x = film.width / 2 - V.x * k, y = film.height / 2 - V.y * k, css = `translate(${x}px,${y}px) scale(${k})`, on = t > T.pull - 0.05;
+    photo.forEach((e) => (e.style.transform = css)); photo[0].style.opacity = on && !done ? 1 : 0; photo[1].style.opacity = on ? ramp(t, T.pull + 1.2, T.pull + 3.2) : 0;
+    { const p = P3(1503, 607).project(camera); $('#gk').style.transform = `translate(${((p.x + 1) / 2) * film.width}px,${((1 - p.y) / 2) * film.height}px) scale(${k * 0.96})`; $('#gk').style.opacity = ramp(t, T.stop + 0.12, T.stop + 0.4) * (1 - ramp(t, T.run - 0.62, T.run - 0.45)); }
+    $('#gloss').style.transform = `translate(${x + 1214 * k}px,${y + 744 * k}px) scale(${k})`; $('#gloss').style.opacity = ramp(t, T.name + 3.1, T.name + 3.6) * (1 - ramp(t, T.pull + 0.7, T.pull + 1.3));
+    words.style.transform = `translate(${x + 432 * k}px,${y + 1392 * k}px) scale(${(k * 2350) / 1920})`; w1.style.opacity = ramp(t, T.words, T.words + 0.7); w2.style.opacity = ramp(t, T.words + 1.5, T.words + 2.2);
+  };
+  dispatchEvent(new Event("film:start"));
+</script>

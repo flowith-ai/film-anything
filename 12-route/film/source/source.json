@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "kind": "route",
+  "title": "The boat journey of the James Caird, 1916",
+  "origin": {
+    "file": "james-caird-1916.gpx",
+    "bytes": 1745,
+    "sha256": "91c150c4b63b9da9f259a11ad757d75502e23b3c3bfb33af88ed042faec91c28"
+  },
+  "facts": [
+    {
+      "what": "points",
+      "value": 16,
+      "where": "counted"
+    },
+    {
+      "what": "distance, km",
+      "value": 1577.54,
+      "where": "great-circle sum over the points"
+    },
+    {
+      "what": "time, hours",
+      "value": 384,
+      "where": "1916-04-24T15:00:00Z to 1916-05-10T15:00:00Z"
+    },
+    {
+      "what": "average speed, km/h",
+      "value": 4.1,
+      "where": "distance ÷ time"
+    },
+    {
+      "what": "crew and boat",
+      "value": "Six men in a 22-foot open boat",
+      "where": "<desc> of the GPX file (film open left it out)"
+    },
+    {
+      "what": "start",
+      "value": "Cape Wild, Elephant Island",
+      "where": "waypoint name, GPX"
+    },
+    {
+      "what": "end",
+      "value": "King Haakon Bay, South Georgia",
+      "where": "waypoint name, GPX"
+    },
+    {
+      "what": "named noons",
+      "value": "27 April: Hove to · 30 April: Sea anchor out, ice on the boat · 8 May: South Georgia in sight",
+      "where": "waypoint names, GPX"
+    },
+    {
+      "what": "missing noon",
+      "value": "9 May has no point",
+      "where": "GPX; the log has an entry for that day but no position"
+    },
+    {
+      "what": "same noon twice",
+      "value": "26 and 27 April, 59.7667 S 50.8 W",
+      "where": "GPX"
+    },
+    {
+      "what": "sun sights under way",
+      "value": "26 and 29 April, 3 and 4 May, three on 7 May: five days",
+      "where": "p. 27, Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "log, 1 May",
+      "value": "boat lying to sea anchor heavily iced up o’cast",
+      "where": "Worsley's log, transcribed in Appendix A of Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "log, 3 May",
+      "value": "Fine clear weather. Able to reduce some parts of our clothing from wet to damp",
+      "where": "Worsley's log, transcribed in Appendix A of Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "log, 7 May",
+      "value": "boat jumping like a flea",
+      "where": "Worsley's log, transcribed in Appendix A of Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "log, 8 May",
+      "value": "12.30 PM sighted land",
+      "where": "Worsley's log, transcribed in Appendix A of Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "log, 7 May, later note",
+      "value": "chronometer error \"made us about 20 mls of distance further astern than Obsns showed\"",
+      "where": "Worsley's log, transcribed in Appendix A of Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66"
+    },
+    {
+      "what": "noon 8 May is on land",
+      "value": "\"the DR position at noon fell at a point in the interior of South Georgia\"; height there 561 m in Copernicus DEM GLO-90",
+      "where": "p. 35, Bergman, Huxtable, Morris & Stuart, Navigation of the James Caird on the Shackleton Expedition, Records of the Canterbury Museum 32 (2018), 23–66; own measurement"
+    },
+    {
+      "what": "midnight 5 May",
+      "value": "\"suddenly noticed a line of clear sky … I realized that what I had seen was not a rift in the clouds but the white crest of an enormous wave\"",
+      "where": "Shackleton, South (1919), ch. IX, Project Gutenberg 5199"
+    },
+    {
+      "what": "sighting 8 May",
+      "value": "\"at 12.30 p.m., through a rift in the clouds, McCarthy caught a glimpse of the black cliffs of South Georgia\"",
+      "where": "Shackleton, South (1919), ch. IX, Project Gutenberg 5199"
+    }
+  ],
+  "media": [],
+  "palette": [],
+  "structure": {
+    "points": 16,
+    "pointsFile": "source/points.json",
+    "box": {
+      "west": -54.8333,
+      "east": -37.0333,
+      "south": -61.0667,
+      "north": -54.1833
+    }
+  },
+  "text": "",
+  "warnings": [],
+  "films": [
+    "journey film",
+    "race recap"
+  ]
+}

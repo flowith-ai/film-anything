@@ -1,0 +1,17 @@
+{
+  "title": "Wright Flyer • Give us 12 seconds",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 12,
+  "page": "index.html",
+  "sound": "sound/mix.m4a",
+  "logline": "A seam becomes a wing, the propellers wake up, and the Flyer leaves its shadow on the sand.",
+  "props": {
+    "opener": "Give us 12 seconds.",
+    "name": "Wright Flyer",
+    "stamp": "1903"
+  }
+}

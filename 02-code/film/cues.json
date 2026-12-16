@@ -1,0 +1,1 @@
+{"seconds":39,"lufs":-15,"voice":[{"file":"sound/loop.wav","at":26.7,"gain":-8}],"music":[{"file":"sound/music.wav","gain":-5,"duck":9,"fadeOut":1.8}],"effects":[{"file":"sound/foley.wav","gain":-4}]}

@@ -1,0 +1,21 @@
+{
+  "title": "The typo that holds up git",
+  "logline": "A film where we see one typo in git's first commit get fixed, and every name above it change, and by the end we understand why the typo is still there: the name is a seal over every byte.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 44.5,
+  "page": "index.html",
+  "props": {},
+  "forms": {
+    "tall": {
+      "size": [
+        1080,
+        1920
+      ]
+    }
+  },
+  "sound": "sound/mix.m4a"
+}

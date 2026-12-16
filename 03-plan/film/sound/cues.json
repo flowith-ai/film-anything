@@ -1,0 +1,6 @@
+{
+ "seconds":32,"lufs":-16,
+ "music":[{"file":"music.wav","at":0,"gain":-6,"fadeIn":0.012,"fadeOut":1.25},
+          {"file":"strings.wav","at":0,"gain":-6.3,"fadeIn":0.02,"fadeOut":1.0}],
+ "effects":[{"file":"paper.wav","at":0,"gain":-8.5}]
+}

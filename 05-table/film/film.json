@@ -1,0 +1,13 @@
+{
+  "title": "A Passing Shadow",
+  "logline": "A film where we see one star's measured light dip, then thousands of planet marks gather, and by the end understand that a transit is evidence read from a star.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "seconds": 34,
+  "page": "index.html",
+  "sound": "sound/mix.m4a",
+  "props": {}
+}

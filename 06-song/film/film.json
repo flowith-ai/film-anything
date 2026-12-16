@@ -1,0 +1,18 @@
+{
+  "title": "Aria",
+  "logline": "A lone koi's path becomes a duet.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "sound": "source/aria.ogg",
+  "seconds": 299.52,
+  "shots": [
+    {
+      "name": "pond",
+      "seconds": 299.52,
+      "page": "index.html"
+    }
+  ]
+}

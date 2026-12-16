@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "kind": "chat",
+  "title": "titanic wireless",
+  "origin": {
+    "file": "titanic-wireless.txt",
+    "bytes": 1160,
+    "sha256": "5170216ae2607ae5a7c594ed8674db6e249df31308915384dececfd70e026aa2"
+  },
+  "facts": [
+    {
+      "what": "messages",
+      "value": 11,
+      "where": "whole file"
+    },
+    {
+      "what": "messages from TITANIC",
+      "value": 4,
+      "where": "counted"
+    },
+    {
+      "what": "messages from CALIFORNIAN",
+      "value": 2,
+      "where": "counted"
+    },
+    {
+      "what": "messages from BALTIC",
+      "value": 1,
+      "where": "counted"
+    },
+    {
+      "what": "messages from LOOKOUT",
+      "value": 1,
+      "where": "counted"
+    },
+    {
+      "what": "messages from CARPATHIA",
+      "value": 1,
+      "where": "counted"
+    },
+    {
+      "what": "messages from FRANKFURT",
+      "value": 1,
+      "where": "counted"
+    },
+    {
+      "what": "messages from VIRGINIAN",
+      "value": 1,
+      "where": "counted"
+    },
+    {
+      "what": "BALTIC to TITANIC, 14 April, about noon",
+      "value": "Have had moderate variable winds and clear fine weather since leaving. Greek steamer Athinai reports passing icebergs and large quantity of field ice today in latitude 41.51 north, longitude 49.52 west. Wish you and Titanic all success.",
+      "where": "line 5"
+    },
+    {
+      "what": "CALIFORNIAN to TITANIC, 5.35 p.m.",
+      "value": "Three large bergs 5 miles to southward of us. Regards. Lord.",
+      "where": "line 8"
+    },
+    {
+      "what": "CALIFORNIAN to TITANIC, 9.05 p.m.",
+      "value": "We are stopped and surrounded by ice.",
+      "where": "line 11"
+    },
+    {
+      "what": "TITANIC to CALIFORNIAN, 9.05 p.m.",
+      "value": "Shut up. I am busy. I am working Cape Race.",
+      "where": "line 12"
+    },
+    {
+      "what": "LOOKOUT to BRIDGE, 10.13 p.m.",
+      "value": "Iceberg right ahead.",
+      "where": "line 15"
+    },
+    {
+      "what": "TITANIC to ALL SHIPS, 10.25 p.m.",
+      "value": "C.Q.D. Have struck an iceberg. Immediate assistance required. 41.46 north, 50.14 west.",
+      "where": "line 18"
+    },
+    {
+      "what": "CARPATHIA to TITANIC, About 10.35 p.m.",
+      "value": "Steaming full speed toward you.",
+      "where": "line 21"
+    },
+    {
+      "what": "FRANKFURT to TITANIC, About 10.35 p.m.",
+      "value": "What is the matter?",
+      "where": "line 23"
+    },
+    {
+      "what": "TITANIC to CAPE RACE, About 10.35 p.m.",
+      "value": "Sinking by the head. Women are being put off in the lifeboats.",
+      "where": "line 25"
+    },
+    {
+      "what": "TITANIC to ALL SHIPS, 11.47 p.m.",
+      "value": "Engine room getting flooded.",
+      "where": "line 28"
+    },
+    {
+      "what": "VIRGINIAN, 15 April, 12.27 a.m.",
+      "value": "Titanic's signals blurred, and ended abruptly.",
+      "where": "line 31"
+    }
+  ],
+  "media": [],
+  "palette": [],
+  "structure": {
+    "messages": [
+      {
+        "at": "14 April, about noon",
+        "who": "BALTIC",
+        "to": "TITANIC",
+        "text": "Have had moderate variable winds and clear fine weather since leaving. Greek steamer Athinai reports passing icebergs and large quantity of field ice today in latitude 41.51 north, longitude 49.52 west. Wish you and Titanic all success.",
+        "line": 5
+      },
+      {
+        "at": "5.35 p.m.",
+        "who": "CALIFORNIAN",
+        "to": "TITANIC",
+        "text": "Three large bergs 5 miles to southward of us. Regards. Lord.",
+        "line": 8
+      },
+      {
+        "at": "9.05 p.m.",
+        "who": "CALIFORNIAN",
+        "to": "TITANIC",
+        "text": "We are stopped and surrounded by ice.",
+        "line": 11
+      },
+      {
+        "at": "9.05 p.m.",
+        "who": "TITANIC",
+        "to": "CALIFORNIAN",
+        "text": "Shut up. I am busy. I am working Cape Race.",
+        "line": 12
+      },
+      {
+        "at": "10.13 p.m.",
+        "who": "LOOKOUT",
+        "to": "BRIDGE",
+        "text": "Iceberg right ahead.",
+        "line": 15
+      },
+      {
+        "at": "10.25 p.m.",
+        "who": "TITANIC",
+        "to": "ALL SHIPS",
+        "text": "C.Q.D. Have struck an iceberg. Immediate assistance required. 41.46 north, 50.14 west.",
+        "line": 18
+      },
+      {
+        "at": "About 10.35 p.m.",
+        "who": "CARPATHIA",
+        "to": "TITANIC",
+        "text": "Steaming full speed toward you.",
+        "line": 21
+      },
+      {
+        "at": "About 10.35 p.m.",
+        "who": "FRANKFURT",
+        "to": "TITANIC",
+        "text": "What is the matter?",
+        "line": 23
+      },
+      {
+        "at": "About 10.35 p.m.",
+        "who": "TITANIC",
+        "to": "CAPE RACE",
+        "text": "Sinking by the head. Women are being put off in the lifeboats.",
+        "line": 25
+      },
+      {
+        "at": "11.47 p.m.",
+        "who": "TITANIC",
+        "to": "ALL SHIPS",
+        "text": "Engine room getting flooded.",
+        "line": 28
+      },
+      {
+        "at": "15 April, 12.27 a.m.",
+        "who": "VIRGINIAN",
+        "text": "Titanic's signals blurred, and ended abruptly.",
+        "line": 31
+      }
+    ]
+  },
+  "text": "WIRELESS MESSAGES, 14 and 15 April 1912\nAs quoted in the United States Senate report on the loss of the Titanic. New York time.\n\n14 April, about noon\nBALTIC to TITANIC: Have had moderate variable winds and clear fine weather since leaving. Greek steamer Athinai reports passing icebergs and large quantity of field ice today in latitude 41.51 north, longitude 49.52 west. Wish you and Titanic all success.\n\n5.35 p.m.\nCALIFORNIAN to TITANIC: Three large bergs 5 miles to southward of us. Regards. Lord.\n\n9.05 p.m.\nCALIFORNIAN to TITANIC: We are stopped and surrounded by ice.\nTITANIC to CALIFORNIAN: Shut up. I am busy. I am working Cape Race.\n\n10.13 p.m.\nLOOKOUT to BRIDGE: Iceberg right ahead.\n\n10.25 p.m.\nTITANIC to ALL SHIPS: C.Q.D. Have struck an iceberg. Immediate assistance required. 41.46 north, 50.14 west.\n\nAbout 10.35 p.m.\nCARPATHIA to TITANIC: Steaming full speed toward you.\n\nFRANKFURT to TITANIC: What is the matter?\n\nTITANIC to CAPE RACE: Sinking by the head. Women are being put off in the lifeboats.\n\n11.47 p.m.\nTITANIC to ALL SHIPS: Engine room getting flooded.\n\n15 April, 12.27 a.m.\nVIRGINIAN: Titanic's signals blurred, and ended abruptly.\n",
+  "warnings": [],
+  "films": [
+    "story film",
+    "year in messages"
+  ]
+}

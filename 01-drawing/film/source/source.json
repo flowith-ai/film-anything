@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "kind": "image",
+  "title": "onfim birch bark 200",
+  "origin": {
+    "file": "onfim-birch-bark-200.jpg",
+    "bytes": 1242335,
+    "sha256": "15a9e64406e00bb70e87eac9b524745b2ebd0dbfe4ad55f7076de2e46acd29f9"
+  },
+  "facts": [
+    {
+      "what": "size, pixels",
+      "value": "1987 × 1728",
+      "where": "onfim-birch-bark-200.jpg"
+    }
+  ],
+  "media": [
+    {
+      "file": "source/onfim-birch-bark-200.jpg",
+      "what": "the picture",
+      "width": 1987,
+      "height": 1728
+    }
+  ],
+  "palette": [
+    {
+      "hex": "#e2e3da",
+      "share": 0.274
+    },
+    {
+      "hex": "#f2c840",
+      "share": 0.25
+    },
+    {
+      "hex": "#cfc7af",
+      "share": 0.152
+    },
+    {
+      "hex": "#846835",
+      "share": 0.123
+    },
+    {
+      "hex": "#ab986c",
+      "share": 0.107
+    },
+    {
+      "hex": "#3e2d17",
+      "share": 0.095
+    }
+  ],
+  "structure": {
+    "width": 1987,
+    "height": 1728
+  },
+  "text": "",
+  "warnings": [
+    "Look at the picture yourself before you plan. Nothing here says what it shows."
+  ],
+  "films": [
+    "step inside it",
+    "how it was made",
+    "animated short"
+  ]
+}

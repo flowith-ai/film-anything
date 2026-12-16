@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "kind": "image",
+  "title": "palladio rotonda 1570",
+  "origin": {
+    "file": "palladio-rotonda-1570.jpg",
+    "bytes": 2859755,
+    "sha256": "f0c8ce01eafeaa2b11df4bbe27df3d1f8e819eda20e075732944dbb7108f49a4"
+  },
+  "facts": [
+    {
+      "what": "size, pixels",
+      "value": "2534 × 3761",
+      "where": "palladio-rotonda-1570.jpg"
+    },
+    {
+      "what": "Title and attribution as provided",
+      "value": "Palladio · Rotonda · 1570",
+      "where": "Original filename: palladio-rotonda-1570.jpg"
+    },
+    {
+      "what": "Registration",
+      "value": "Circular plan and central dome share a near-vertical axis.",
+      "where": "Upper and lower drawings in the supplied plate, around x = 1267 px."
+    },
+    {
+      "what": "View on the lower part of the plate",
+      "value": "Exterior to the left, section to the right.",
+      "where": "See the pediment at left and cut gallery at right below the dome."
+    },
+    {
+      "what": "Printed figures and numerals",
+      "value": "All reproduced as images, including the central P. 30 and original folio 19.",
+      "where": "Supplied plate, centre of plan and upper right."
+    }
+  ],
+  "media": [
+    {
+      "file": "source/palladio-rotonda-1570.jpg",
+      "what": "the picture",
+      "width": 2534,
+      "height": 3761
+    }
+  ],
+  "palette": [
+    {
+      "hex": "#e9e7d5",
+      "share": 0.357
+    },
+    {
+      "hex": "#f8f6e4",
+      "share": 0.33
+    },
+    {
+      "hex": "#d4cfc0",
+      "share": 0.148
+    },
+    {
+      "hex": "#c1bdaf",
+      "share": 0.108
+    },
+    {
+      "hex": "#ada99c",
+      "share": 0.052
+    },
+    {
+      "hex": "#908c81",
+      "share": 0.005
+    }
+  ],
+  "structure": {
+    "width": 2534,
+    "height": 3761
+  },
+  "text": "",
+  "warnings": [],
+  "films": [
+    "step inside it",
+    "how it was made",
+    "animated short"
+  ]
+}

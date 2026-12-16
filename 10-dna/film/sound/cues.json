@@ -1,0 +1,17 @@
+{
+  "seconds": 34.4,
+  "music": [
+    {
+      "file": "music.wav",
+      "fadeOut": 1.8,
+      "gain": -3
+    }
+  ],
+  "effects": [
+    {
+      "file": "foley.wav",
+      "gain": -10
+    }
+  ],
+  "lufs": -15.5
+}

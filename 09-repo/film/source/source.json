@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "kind": "repository",
+  "title": "film-repo-yhJP0t",
+  "origin": {
+    "url": "https://github.com/git/git",
+    "fetched": "2026-12-16T04:24:02.614Z"
+  },
+  "facts": [
+    {
+      "what": "files",
+      "value": 11,
+      "where": "git ls-files"
+    },
+    {
+      "what": "commits",
+      "value": 1,
+      "where": "git rev-list"
+    },
+    {
+      "what": "first commit",
+      "value": "“Initial revision of \"git\", the information manager from hell” by Linus Torvalds, 2005-04-07",
+      "where": "e83c516331"
+    },
+    {
+      "what": "latest commit",
+      "value": "“Initial revision of \"git\", the information manager from hell”, 2005-04-07",
+      "where": "e83c516331"
+    },
+    {
+      "what": "people who wrote it",
+      "value": 1,
+      "where": "git shortlog"
+    },
+    {
+      "what": "busiest month",
+      "value": "2005-04, 1 commits",
+      "where": "git log"
+    },
+    {
+      "what": "lines in all files",
+      "value": 1244,
+      "where": "counted"
+    },
+    {
+      "what": "the message on this commit",
+      "value": "Initial revision of \"git\", the information manager from hell",
+      "where": "e83c516331"
+    }
+  ],
+  "media": [],
+  "palette": [],
+  "structure": {
+    "firstCommit": {
+      "hash": "e83c516331",
+      "date": "2005-04-07T15:13:13-07:00",
+      "who": "Linus Torvalds",
+      "message": "Initial revision of \"git\", the information manager from hell"
+    },
+    "commitsByMonth": {
+      "2005-04": 1
+    },
+    "filesByType": {
+      "c": 8,
+      "h": 1
+    },
+    "filesByFolder": {
+      ".": 11
+    },
+    "topPeople": [
+      {
+        "who": "Linus Torvalds",
+        "commits": 1
+      }
+    ],
+    "linesByFile": {
+      "Makefile": 40,
+      "README": 168,
+      "cache.h": 93,
+      "cat-file.c": 23,
+      "commit-tree.c": 172,
+      "init-db.c": 51,
+      "read-cache.c": 259,
+      "read-tree.c": 43,
+      "show-diff.c": 81,
+      "update-cache.c": 248,
+      "write-tree.c": 66
+    },
+    "filesFolder": "source/files"
+  },
+  "text": "\n\tGIT - the stupid content tracker\n\n\"git\" can mean anything, depending on your mood.\n\n - random three-letter combination that is pronounceable, and not\n   actually used by any common UNIX command.  The fact that it is a\n   mispronounciation of \"get\" may or may not be relevant.\n - stupid. contemptible and despicable. simple. Take your pick from the\n   dictionary of slang.\n - \"global information tracker\": you're in a good mood, and it actually\n   works for you. Angels sing, and a light suddenly fills the room. \n - \"goddamn idiotic truckload of sh*t\": when it breaks\n\nThis is a stupid (but extremely fast) directory content manager.  It\ndoesn't do a whole lot, but what it _does_ do is track directory\ncontents efficiently. \n\nThere are two object abstractions: the \"object database\", and the\n\"current directory cache\".\n\n\tThe Object Database (SHA1_FILE_DIRECTORY)\n\nThe object database is literally just a content-addressable collection\nof objects.  All objects are named by their content, which is\napproximated by the SHA1 hash of the object itself.  Objects may refer\nto other objects (by referencing their SHA1 hash), and so you can build\nup a hierarchy of objects. \n\nThere are several kinds of objects in the content-addressable collection\ndatabase.  They are all in deflated with zlib, and start off with a tag\nof their type, and size information about the data.  The SHA1 hash is\nalways the hash of the _compressed_ object, not the original one.\n\nIn particular, the consistency of an object can always be tested\nindependently of the contents or the type of the object: all objects can\nbe validated by verifying that (a) their hashes match the content of the\nfile and (b) the object successfully inflates to a stream of bytes that\nforms a sequence of <ascii tag without space> + <space> + <ascii decimal\nsize> + <byte\\0> + <binary object data>. \n\nBLOB: A \"blob\" object is nothing but a binary blob of data, and doesn't\nrefer to anything else.  There is no signature or any other verification\nof the data, so while the object is consistent (it _is_ indexed by its\nsha1 hash, so the data itself is certainly correct), it has absolutely\nno other attributes.  No name associations, no permissions.  It is\npurely a blob of data (ie normally \"file contents\"). \n\nTREE: The next hierarchical object type is the \"tree\" object.  A tree\nobject is a list of permission/name/blob data, sorted by name.  In other\nwords the tree object is uniquely determined by the set contents, and so\ntwo separate but identical trees will always share the exact same\nobject. \n\nAgain, a \"tree\" object is just a pure data abstraction: it has no\nhistory, no signatures, no verification of validity, except that the\ncontents are again protected by the hash itself.  So you can trust the\ncontents of a tree, the same way you can trust the contents of a blob,\nbut you don't know where those contents _came_ from. \n\nSide note on trees: since a \"tree\" object is a sorted list of\n\"filename+content\", you can create a diff between two trees without\nactually having to unpack two trees.  Just ignore all common parts, and\nyour diff will look right.  In other words, you can effectively (and\nefficiently) tell the difference between any two random trees by O(n)\nwhere \"n\" is the size of the difference, rather than the size of the\ntree. \n\nSide note 2 on trees: since the name of a \"blob\" depends entirely and\nexclusively on its contents (ie there are no names or permissions\ninvolved), you can see trivial renames or permission changes by noticing\nthat the blob stayed the same.  However, renames with data changes need\na smarter \"diff\" implementation. \n\nCHANGESET: The \"changeset\" object is an object that introduces the\nnotion of history into the picture.  In contrast to the other objects,\nit doesn't just describe the physical state of a tree, it describes how\nwe got there, and why. \n\nA \"changeset\" is defined by the tree-object that it results in, the\nparent changesets (zero, one or more) that led up to that point, and a\ncomment on what happened. Again, a changeset is not trusted per se:\nthe contents are well-defined and \"safe\" due to the cryptographically\nstrong signatures at all levels, but there is no reason to believe that\nthe tree is \"good\" or that the merge information makes sense. The\nparents do not have to actually have any relationship with the result,\nfor example.\n\nNote on changesets: unlike real SCM's, changesets do not contain rename\ninformation or file mode chane information.  All of that is implicit in\nthe trees involved (the result tree, and the result trees of the\nparents), and describing that makes no sense in this idiotic file\nmanager.\n\nTRUST: The notion of \"trust\" is really outside the scope of \"git\", but\nit's worth noting a few things. First off, since everything is hashed\nwith SHA1, you _can_ trust that an object is intact and has not been\nmessed with by external sources. So the name of an object uniquely\nidentifies a known state - just not a state that you may want to trust.\n\nFurthermore, since the SHA1 signature of a changeset refers to the\nSHA1 signatures of the tree it is associated with and the signatures\nof the parent, a single named changeset specifies uniquely a whole\nset of history, with full contents. You can't later fake any step of\nthe way once you have the name of a changeset.\n\nSo to introduce some real trust in the system, the only thing you need\nto do is to digitally sign just _one_ special note, which includes the\nname of a top-level changeset.  Your digital signature shows others that\nyou trust that changeset, and the immutability of the history of\nchangesets tells others that they can trust the whole history.\n\nIn other words, you can easily validate a whole archive by just sending\nout a single email that tells the people the name (SHA1 hash) of the top\nchangeset, and digitally sign that email using something like GPG/PGP.\n\nIn particular, you can also have a separate archive of \"trust points\" or\ntags, which document your (and other peoples) trust.  You may, of\ncourse, archive these \"certificates of trust\" using \"git\" itself, but\nit's not something \"git\" does for you. \n\nAnother way of saying the same thing: \"git\" itself only handles content\nintegrity, the trust has to come from outside. \n\n\tCurrent Directory Cache (\".dircache/index\")\n\nThe \"current directory cache\" is a simple binary file, which contains an\nefficient representation of a virtual directory content at some random\ntime.  It does so by a simple array that associates a set of names,\ndates, permissions and content (aka \"blob\") objects together.  The cache\nis always kept ordered by name, and names are unique at any point in\ntime, but the cache has no long-term meaning, and can be partially\nupdated at any time. \n\nIn particular, the \"current directory cache\" certainly does not need to\nbe consistent with the current directory contents, but it has two very\nimportant attributes:\n\n (a) it can re-generate the full state it caches (not just the directory\n     structure: through the \"blob\" object it can regenerate the data too)\n\n     As a special case, there is a clear and unambiguous one-way mapping\n     from a current directory cache to a \"tree object\", which can be\n     efficiently created from just the current directory cache without\n     actually looking at any other data.  So a directory cache at any\n     one time uniquely specifies one and only one \"tree\" object (but\n     has additional data to make it easy to match up that tree object\n     with what has happened in the directory)\n    \n\nand\n\n (b) it has efficient methods for finding inconsistencies between that\n     cached state (\"tree object waiting to be instantiated\") and the\n     current state. \n\nThose are the two ONLY things that the directory cache does.  It's a\ncache, and the normal operation is to re-generate it completely from a\nknown tree object, or update/compare it with a live tree that is being\ndeveloped.  If you blow the directory cache away entirely, you haven't\nlost any information as long as you have the name of the tree that it\ndescribed. \n\n(But directory caches can also have real information in them: in\nparticular, they can have the representation of an intermediate tree\nthat has not yet been instantiated.  So they do have meaning and usage\noutside of caching - in one sense you can think of the current directory\ncache as being the \"work in progress\" towards a tree commit).\n",
+  "warnings": [
+    "GitHub's API did not answer (rate limit?). Set GITHUB_TOKEN to get stars and the licence."
+  ],
+  "films": [
+    "launch film",
+    "history of the project",
+    "how it works"
+  ]
+}

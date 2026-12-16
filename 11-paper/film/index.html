@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The wrong ocean</title>
+<script src="film.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.undefined.0/build/three.module.js" } }</script>
+<style> body { margin: 0; background: #6b7566; overflow: hidden } canvas { display: block } </style>
+<script type="module">
+  const shot = new URLSearchParams(location.search).get("shot") || "aim";
+  await film.wait(import(`./shots/${shot}.js`).then((m) => m.default()));
+</script>

@@ -1,0 +1,37 @@
+{
+  "title": "The wrong ocean",
+  "logline": "We see a satellite aimed at the middle of the Atlantic when its target is off California, and by the end we understand that the Earth will carry the target under the aim, three laps later.",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "shots": [
+    {
+      "name": "aim",
+      "page": "index.html?shot=aim",
+      "seconds": 12.2
+    },
+    {
+      "name": "ring",
+      "page": "index.html?shot=ring",
+      "seconds": 12.9
+    },
+    {
+      "name": "flat",
+      "page": "index.html?shot=flat",
+      "seconds": 14.4
+    },
+    {
+      "name": "guess",
+      "page": "index.html?shot=guess",
+      "seconds": 10.2
+    },
+    {
+      "name": "fly",
+      "page": "index.html?shot=fly",
+      "seconds": 25.8
+    }
+  ],
+  "sound": "sound/mix.m4a"
+}

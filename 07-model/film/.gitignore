@@ -1,0 +1,6 @@
+node_modules/
+.film/
+plates/
+stills/
+sound/music.wav
+sound/air.wav

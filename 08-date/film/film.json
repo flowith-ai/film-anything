@@ -1,0 +1,18 @@
+{
+  "title": "The night she was born.",
+  "logline": "A folded crane stitches Kyoto’s sky into a newborn’s blanket.",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "seconds": 25.6,
+  "sound": "sound/mix.m4a",
+  "page": "index.html",
+  "props": {
+    "place": "Kyoto",
+    "date": "23 October 1998",
+    "time": "21:40",
+    "line": "The night she was born."
+  }
+}
