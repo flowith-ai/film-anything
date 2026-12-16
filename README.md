@@ -102,7 +102,7 @@ Sources: Flowith's guides to [cloud agents](https://flowith.io/docs/en/agents/cl
 ### What it costs
 
 <!-- costs:start -->
-The 9 films made on Flowith cost between $0.51 and $3.35 each, $1.77 in the middle.
+The 9 films made on Flowith cost between $0.51 and $3.35 each, $1.77 in the middle. **That is on an Infinite plan, where agents run at 10% of list price.** Ultimate pays 20% and Pro 30%, so roughly two and three times as much (December 16, 2026; [current plans](https://flowith.io/pricing/?utm_source=github&utm_medium=readme&utm_campaign=film-anything&utm_content=cost)).
 
 | Film | Where | Model | Time | Cost |
 | --- | --- | --- | --- | --- |

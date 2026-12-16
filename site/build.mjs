@@ -40,7 +40,6 @@ const row = (e) => `
         time(e.film.seconds),
         e.run.agent,
         e.run.minutes && `${e.run.minutes} min`,
-        e.run.usd && `$${e.run.usd.toFixed(2)}`,
       ]
         .filter(Boolean)
         .map((x) => `<span>${esc(x)}</span>`)

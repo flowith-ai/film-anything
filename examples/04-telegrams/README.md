@@ -4,7 +4,7 @@
 
 **Made from:** Eleven wireless messages, 14–15 April 1912 (`titanic-wireless.txt`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 35 minutes · $0.51
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 35 minutes · $0.51 on an Infinite plan
 
 **[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/04-telegrams.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/04-telegrams/film), change it and shoot it again:
 

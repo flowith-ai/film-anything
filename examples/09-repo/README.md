@@ -4,7 +4,7 @@
 
 **Made from:** The first commit of git (`github.com/git/git/tree/e83c516`)  
 **The sentence:** “Film this.”  
-**Made by:** Claude Code, Opus 5.5 · Flowith · 64 minutes · $0.95
+**Made by:** Claude Code, Opus 5.5 · Flowith · 64 minutes · $0.95 on an Infinite plan
 
 Two sentences: the first take had the story but looked flat, so one more asked for a real printout on a desk, with a lens and low light. The typo is real. We recomputed the changed names with git and they match.
 

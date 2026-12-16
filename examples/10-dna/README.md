@@ -4,7 +4,7 @@
 
 **Made from:** The gene for half of haemoglobin (`HBB.fasta`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 117 minutes · $2.68
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 117 minutes · $2.68 on an Infinite plan
 
 The folds are measured: it fetched the crystal structure of hemoglobin and drew from the coordinates. The way the chain moves into them is an illustration.
 

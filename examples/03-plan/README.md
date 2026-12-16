@@ -4,7 +4,7 @@
 
 **Made from:** A villa on one page of a book, 1570 (`palladio-rotonda-1570.jpg`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 89 minutes · $1.77
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 89 minutes · $1.77 on an Infinite plan
 
 The same compass setting draws the hall in the plan and the dome in the section. The building is folded up out of the printed page.
 

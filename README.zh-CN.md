@@ -102,7 +102,7 @@ npx github:flowith-ai/film-anything check film/out/film.mp4
 ### 花多少
 
 <!-- costs:start -->
-在 Flowith 上拍的 9 部，一部花 $0.51 到 $3.35，中间数 $1.77。
+在 Flowith 上拍的 9 部，一部花 $0.51 到 $3.35，中间数 $1.77。**这是 Infinite 会员的价，Agent 按原价的 10% 收。** Ultimate 收 20%，Pro 收 30%，大约是这里的两倍和三倍（2026 年 12 月 16 日，以[定价页](https://flowith.io/pricing/?utm_source=github&utm_medium=readme&utm_campaign=film-anything&utm_content=cost-zh)为准）。
 
 | 片子 | 在哪拍 | 模型 | 用时 | 花费 |
 | --- | --- | --- | --- | --- |

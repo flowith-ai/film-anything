@@ -4,7 +4,7 @@
 
 **Made from:** The first aeroplane, scanned in a museum (`wright-flyer-1903.glb`)  
 **The sentence:** “Film this as if it launched today.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 74 minutes · $2.25
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 74 minutes · $2.25 on an Infinite plan
 
 The first flight lasted 12 seconds, so the film does too. Filmed in Blender on the graphics card that Flowith connected.
 

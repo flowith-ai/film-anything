@@ -4,7 +4,7 @@
 
 **Made from:** Every planet found outside our solar system (`exoplanets.csv`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 66 minutes · $1.28
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 66 minutes · $1.28 on an Infinite plan
 
 On its own it fetched NASA's Kepler measurements for one star in the table, so the dips in the film are real ones.
 

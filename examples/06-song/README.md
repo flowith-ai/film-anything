@@ -4,7 +4,7 @@
 
 **Made from:** Five minutes of Bach on a piano (`aria.ogg`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 134 minutes · $2.81
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 134 minutes · $2.81 on an Infinite plan
 
 The whole recording, five minutes, untouched. Each note opens a ring on the water, and the second koi arrives when the music comes back around.
 

@@ -4,7 +4,7 @@
 
 **Made from:** One evening in Kyoto (`typed by hand`)  
 **The sentence:** “Film this for a phone: 23 October 1998, 21:40, Kyoto. The night she was born.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 71 minutes · $1.62
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 71 minutes · $1.62 on an Infinite plan
 
 The two bright stars are Saturn and Jupiter, where they stood over Kyoto at that minute. The town and the child were painted by Nano Banana 3 on Flowith ($0.10); everything that moves is code.
 

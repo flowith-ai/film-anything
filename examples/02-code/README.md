@@ -4,7 +4,7 @@
 
 **Made from:** The code that lit the engine over the Moon (`BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc`)  
 **The sentence:** “Film this.”  
-**Made by:** Codex, GPT-6.3 Astra · Flowith · 125 minutes · $3.35
+**Made by:** Codex, GPT-6.3 Astra · Flowith · 125 minutes · $3.35 on an Infinite plan
 
 The flame is the code itself. It found NASA's photographs of Eagle and the real radio loop on its own.
 

@@ -29,8 +29,8 @@ const costs = (l) => {
     H = l === "zh" ? ["片子", "在哪拍", "模型", "用时", "花费"] : ["Film", "Where", "Model", "Time", "Cost"];
   return [
     l === "zh"
-      ? `在 Flowith 上拍的 ${ran.length} 部，一部花 $${u[0].toFixed(2)} 到 $${u.at(-1).toFixed(2)}，中间数 $${mid.toFixed(2)}。`
-      : `The ${ran.length} films made on Flowith cost between $${u[0].toFixed(2)} and $${u.at(-1).toFixed(2)} each, $${mid.toFixed(2)} in the middle.`,
+      ? `在 Flowith 上拍的 ${ran.length} 部，一部花 $${u[0].toFixed(2)} 到 $${u.at(-1).toFixed(2)}，中间数 $${mid.toFixed(2)}。**这是 Infinite 会员的价，Agent 按原价的 10% 收。** Ultimate 收 20%，Pro 收 30%，大约是这里的两倍和三倍（2026 年 12 月 16 日，以[定价页](https://flowith.io/pricing/?utm_source=github&utm_medium=readme&utm_campaign=film-anything&utm_content=cost-zh)为准）。`
+      : `The ${ran.length} films made on Flowith cost between $${u[0].toFixed(2)} and $${u.at(-1).toFixed(2)} each, $${mid.toFixed(2)} in the middle. **That is on an Infinite plan, where agents run at 10% of list price.** Ultimate pays 20% and Pro 30%, so roughly two and three times as much (December 16, 2026; [current plans](https://flowith.io/pricing/?utm_source=github&utm_medium=readme&utm_campaign=film-anything&utm_content=cost)).`,
     "",
     `| ${H.join(" | ")} |`,
     "| --- | --- | --- | --- | --- |",
@@ -68,7 +68,7 @@ for (const e of list) {
     f = join(d, "README.md"),
     was = existsSync(f) ? readFileSync(f, "utf8") : "";
   if (!existsSync(notes)) continue; // the branch `films` is not checked out here, so this page stays as it is
-  const t = `# ${e.title.en}\n\n[![${e.title.en}](${e.film.poster})](${FILMS}${e.dir}/${e.film.web})\n\n**Made from:** ${e.name.en} (\`${e.from.file}\`)  \n**The sentence:** “${e.said.en}”  \n**Made by:** ${[e.run.agent, e.run.where, e.run.minutes && `${e.run.minutes} minutes`, e.run.usd && `$${e.run.usd.toFixed(2)}`].filter(Boolean).join(" · ")}\n${e.run.note ? `\n${e.run.note.en}\n` : ""}\n**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/${e.dir}.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/${e.dir}/film), change it and shoot it again:\n\n\`\`\`bash\nnpx degit flowith-ai/film-anything/${e.dir}/film#films film\nnpx github:flowith-ai/film-anything shoot film\n\`\`\`\n\n---\n\n${readFileSync(notes, "utf8").replace(/^# /gm, "## ")}`;
+  const t = `# ${e.title.en}\n\n[![${e.title.en}](${e.film.poster})](${FILMS}${e.dir}/${e.film.web})\n\n**Made from:** ${e.name.en} (\`${e.from.file}\`)  \n**The sentence:** “${e.said.en}”  \n**Made by:** ${[e.run.agent, e.run.where, e.run.minutes && `${e.run.minutes} minutes`, e.run.usd && `$${e.run.usd.toFixed(2)} on an Infinite plan`].filter(Boolean).join(" · ")}\n${e.run.note ? `\n${e.run.note.en}\n` : ""}\n**[Download the project](https://github.com/flowith-ai/film-anything/releases/download/v0.1.0/${e.dir}.zip)**: the film at full size, every picture, the data, the sound and the code. Or take only [the source](https://github.com/flowith-ai/film-anything/tree/films/${e.dir}/film), change it and shoot it again:\n\n\`\`\`bash\nnpx degit flowith-ai/film-anything/${e.dir}/film#films film\nnpx github:flowith-ai/film-anything shoot film\n\`\`\`\n\n---\n\n${readFileSync(notes, "utf8").replace(/^# /gm, "## ")}`;
   if (t !== was) {
     if (check) stale = true;
     else writeFileSync(f, t);
