@@ -42,7 +42,7 @@ test(
   { skip: !(find("chrome") && find("ffmpeg")) && "needs Chrome and FFmpeg" },
   async () => {
     writeFileSync(join(dir, "note.txt"), "Back at six.\nThe cat is in the piano again.\nWhy is it always the piano?\n");
-    const r = await first(join(dir, "note.txt"), { out: join(dir, "first.mp4"), draft: true }),
+    const r = await first(join(dir, "note.txt"), { out: join(dir, "first.mp4"), draft: true, size: [640, 360] }),
       i = await probe(r.out);
     assert.ok(Math.abs(i.seconds - 8) < 0.1, `${i.seconds} s`);
     assert.ok(i.audio, "has sound");

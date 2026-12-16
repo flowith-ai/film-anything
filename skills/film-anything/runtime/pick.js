@@ -37,6 +37,7 @@ export const said = (l) =>
   (/\d/.test(l) ? 0.5 : 0) -
   Math.abs(l.trim().length - 42) / 60;
 export function lines(list, { code = false, mark = -1, size } = {}) {
+  while (list.length > 1 && !String(list.at(-1)).trim()) list = list.slice(0, -1);
   if (!(mark >= 0)) {
     const all = list.map((l, i) => [l, i]),
       pool = all.filter(([l]) => l.trim().length > 8 && (!code || /(#|\/\/|\/\*|\*|;|--)/.test(l)));
@@ -47,7 +48,7 @@ export function lines(list, { code = false, mark = -1, size } = {}) {
     markLine: mark,
     numbers: code,
     size: size || (list.length < 40 ? 0.0145 : 0.0112),
-    shape: list.length < 60 && !size ? 0.9 : 1.414,
+    shape: list.length > 14 && list.length < 60 && !size ? 0.9 : 1.414,
   };
 }
 
