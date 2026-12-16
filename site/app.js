@@ -200,7 +200,7 @@ function order({ name, file, pick = 0 }) {
   );
   const [fe, fc] = films[pick],
     what = file
-      ? [`the attached ${name}`, `我附上的 ${name}`]
+      ? [`the attached ${name}`, `我附上的 ${name} `]
       : kind === "idea" || kind === "chat"
         ? [`this: “${name}”`, `「${name}」`]
         : [name, ` ${name} `];
