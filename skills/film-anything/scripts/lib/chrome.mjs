@@ -51,6 +51,7 @@ export function serve(root) {
   const server = createServer((q, r) => {
     const p = resolve(join(base, decodeURIComponent(new URL(q.url, "http://x").pathname)));
     if ((p !== base && !p.startsWith(base + sep)) || !existsSync(p) || !statSync(p).isFile()) {
+      if (p.startsWith(base + sep) && !existsSync(p)) used.add(p); // asked for and not there yet
       r.writeHead(404).end();
       return;
     }

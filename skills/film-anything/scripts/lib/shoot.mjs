@@ -119,6 +119,8 @@ export async function shoot(dir, o = {}) {
   return { out, seconds: total, shots: parts.length };
 }
 
+// what is in a file, or null when it is not there: a picture that turns up later is a change too
+const sum = (f) => (existsSync(f) ? hash(readFileSync(f)) : null);
 async function shot(job, s, work) {
   const spec = JSON.stringify({
       ...s,
@@ -135,9 +137,7 @@ async function shot(job, s, work) {
     seen = clip + ".json";
   if (!job.fresh && existsSync(clip) && existsSync(seen)) {
     const was = JSON.parse(readFileSync(seen, "utf8"));
-    if (
-      Object.entries(was).every(([f, h]) => existsSync(join(job.dir, f)) && hash(readFileSync(join(job.dir, f))) === h)
-    ) {
+    if (Object.entries(was).every(([f, h]) => sum(join(job.dir, f)) === h)) {
       job.say(`${s.name}: unchanged, kept`);
       return clip;
     }
@@ -205,9 +205,7 @@ async function shot(job, s, work) {
     seen,
     JSON.stringify(
       Object.fromEntries(
-        used
-          .filter((f) => existsSync(f) && !relative(job.dir, f).startsWith(".."))
-          .map((f) => [relative(job.dir, f), hash(readFileSync(f))]),
+        used.filter((f) => !relative(job.dir, f).startsWith("..")).map((f) => [relative(job.dir, f), sum(f)]),
       ),
     ),
   );

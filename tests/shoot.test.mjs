@@ -98,6 +98,22 @@ test("only a changed shot is filmed again", { skip }, async () => {
   assert.ok(said.some((m) => /^a: unchanged/.test(m)) && !said.some((m) => /^b: unchanged/.test(m)), said.join("\n"));
 });
 
+test("a picture that was missing and turns up is filmed", { skip }, async () => {
+  const d = film(
+      "late",
+      { seconds: 0.5, page: "index.html" },
+      { "index.html": `<body style="margin:0;background:#000"><img src="late.svg" style="width:100vw;height:100vh">` },
+    ),
+    said = [];
+  const before = (await colour((await shoot(d)).out, 0.2))[0];
+  writeFileSync(
+    join(d, "late.svg"),
+    `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#fff"/></svg>`,
+  );
+  const after = (await colour((await shoot(d, { say: (m) => said.push(m) })).out, 0.2))[0];
+  assert.ok(!said.some((m) => /unchanged/.test(m)) && after > before + 100, `${before} → ${after}: ${said.join(" ")}`);
+});
+
 test("a command can be a shot, and settings reach it", { skip }, async () => {
   const d = film(
     "cmd",
